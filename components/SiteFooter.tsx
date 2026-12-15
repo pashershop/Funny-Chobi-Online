@@ -12,9 +12,9 @@ export default function SiteFooter() {
           <span>© {year} Independent Humor Page</span>
         </div>
 
-        <nav aria-label="Footer Links" className="flex flex-wrap items-center gap-5">
+        <nav aria-label="Footer Links" className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link href="/" className="hover:text-neutral-950 hover:underline">
-            Posts
+            Home
           </Link>
           <Link href="/photos" className="hover:text-neutral-950 hover:underline">
             Photos
@@ -24,6 +24,12 @@ export default function SiteFooter() {
           </Link>
           <Link href="/about" className="hover:text-neutral-950 hover:underline">
             About
+          </Link>
+          <Link href="/privacy-policy" className="hover:text-neutral-950 hover:underline">
+            Privacy Policy
+          </Link>
+          <Link href="/contact" className="hover:text-neutral-950 hover:underline">
+            Contact Us
           </Link>
         </nav>
       </div>
