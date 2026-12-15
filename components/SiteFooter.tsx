@@ -25,9 +25,6 @@ export default function SiteFooter() {
           <Link href="/about" className="hover:text-neutral-950 hover:underline">
             About
           </Link>
-          <Link href="/admin" className="hover:text-neutral-950 hover:underline">
-            Owner Studio
-          </Link>
         </nav>
       </div>
     </footer>
