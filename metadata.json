@@ -1,0 +1,6 @@
+{
+  "name": "Funny Chobi",
+  "description": "A minimalist black-and-white humor publishing platform for curated funny image and text posts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

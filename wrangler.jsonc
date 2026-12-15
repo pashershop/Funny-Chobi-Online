@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "funny-chobi",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "funny-chobi-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://funnychobi.com",
+    "NEXT_PUBLIC_LOGO_URL": "/assets/aistudio/profile_transparent_2048_56f4505c.png",
+    "NEXT_PUBLIC_COVER_URL": "/images/cover-funny-chobi.jpg",
+    "ADMIN_USERNAME": "admin@funnychobi.com",
+    "CLOUDINARY_UPLOAD_FOLDER": "funny-chobi"
+  }
+}
