@@ -152,23 +152,29 @@ export async function uploadImageAsset(file: File): Promise<{
   }
 
   // Local preview fallback when Cloudinary credentials are not yet configured
-  const fs = await import('node:fs/promises');
-  const path = await import('node:path');
-  const uploadsDir = path.resolve(process.cwd(), '.data', 'uploads');
-  await fs.mkdir(uploadsDir, { recursive: true });
+  try {
+    const fs = await import('node:fs/promises');
+    const path = await import('node:path');
+    const uploadsDir = path.resolve(process.cwd(), '.data', 'uploads');
+    await fs.mkdir(uploadsDir, { recursive: true });
 
-  const safeId = `${globalThis.crypto.randomUUID().replace(/-/g, '')}.${ext}`;
-  const targetPath = path.join(uploadsDir, safeId);
-  if (!targetPath.startsWith(uploadsDir + path.sep)) {
-    throw new Error('Invalid upload path.');
+    const safeId = `${globalThis.crypto.randomUUID().replace(/-/g, '')}.${ext}`;
+    const targetPath = path.join(uploadsDir, safeId);
+    if (!targetPath.startsWith(uploadsDir + path.sep)) {
+      throw new Error('Invalid upload path.');
+    }
+    await fs.writeFile(targetPath, buffer);
+
+    return {
+      imageUrl: `/api/media/${safeId}`,
+      imagePublicId: `local:${safeId}`,
+      provider: 'local',
+    };
+  } catch {
+    throw new Error(
+      'Cloudinary credentials are not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in Cloudflare Worker Secrets.'
+    );
   }
-  await fs.writeFile(targetPath, buffer);
-
-  return {
-    imageUrl: `/api/media/${safeId}`,
-    imagePublicId: `local:${safeId}`,
-    provider: 'local',
-  };
 }
 
 export async function deleteImageAsset(imagePublicId: string | null | undefined): Promise<void> {

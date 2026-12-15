@@ -22,7 +22,10 @@ export interface CloudflareEnv {
   CLOUDINARY_API_SECRET?: string;
   CLOUDINARY_UPLOAD_FOLDER?: string;
   NEXT_PUBLIC_SITE_URL?: string;
+  NEXT_PUBLIC_LOGO_URL?: string;
+  NEXT_PUBLIC_COVER_URL?: string;
   APP_URL?: string;
+  [key: string]: unknown;
 }
 
 export interface CloudflareContext {

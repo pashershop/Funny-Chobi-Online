@@ -6,7 +6,7 @@ import { ArrowLeft } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import PostShareControls from '@/components/PostShareControls';
-import { getSiteUrl } from '@/lib/cloudflare';
+import { getEnvVar, getSiteUrl } from '@/lib/cloudflare';
 import { getPublishedPostBySlug } from '@/lib/db';
 import { formatPostDate, getOptimizedImageUrl, truncateText } from '@/lib/slug';
 
@@ -79,7 +79,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
 
   const siteUrl = getSiteUrl();
   const logoUrl =
-    process.env.NEXT_PUBLIC_LOGO_URL || '/assets/aistudio/profile_transparent_2048_56f4505c.png';
+    getEnvVar('NEXT_PUBLIC_LOGO_URL') || '/assets/aistudio/profile_transparent_2048_56f4505c.png';
   const dateLabel = formatPostDate(post.published_at || post.created_at);
   const canonicalUrl = `${siteUrl}/post/${post.slug}`;
 

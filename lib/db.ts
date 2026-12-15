@@ -101,47 +101,202 @@ const SEED_POSTS: Post[] = [
 ];
 
 const memoryRateLimits = new Map<string, { count: number; resetAt: number }>();
+const MEMORY_STORE_SYMBOL = Symbol.for('funny-chobi-memory-store');
 
-function getD1(): D1Database | null {
+function getMemoryStore(): LocalStoreData {
+  const g = globalThis as Record<symbol, LocalStoreData | undefined>;
+  if (!g[MEMORY_STORE_SYMBOL]) {
+    g[MEMORY_STORE_SYMBOL] = {
+      posts: [...SEED_POSTS],
+      adminConfig: {},
+    };
+  }
+  return g[MEMORY_STORE_SYMBOL]!;
+}
+
+function isD1Database(value: unknown): value is D1Database {
+  return (
+    Boolean(value) &&
+    typeof value === 'object' &&
+    typeof (value as D1Database).prepare === 'function' &&
+    typeof (value as D1Database).batch === 'function'
+  );
+}
+
+export function getD1(): D1Database | null {
   const env = getCloudflareEnv();
-  return env.DB ?? null;
+  if (isD1Database(env.DB)) {
+    return env.DB;
+  }
+  for (const val of Object.values(env)) {
+    if (isD1Database(val)) {
+      return val;
+    }
+  }
+  return null;
+}
+
+let d1ReadyPromise: Promise<void> | null = null;
+let lastD1Instance: D1Database | null = null;
+
+async function ensureD1Ready(db: D1Database): Promise<void> {
+  if (lastD1Instance !== db) {
+    lastD1Instance = db;
+    d1ReadyPromise = null;
+  }
+  if (d1ReadyPromise) {
+    return d1ReadyPromise;
+  }
+
+  d1ReadyPromise = (async () => {
+    try {
+      await db.batch([
+        db.prepare(
+          `CREATE TABLE IF NOT EXISTS posts (
+             id TEXT PRIMARY KEY,
+             slug TEXT NOT NULL UNIQUE,
+             post_type TEXT NOT NULL CHECK (post_type IN ('image', 'text')),
+             title TEXT,
+             content TEXT NOT NULL,
+             image_url TEXT,
+             image_public_id TEXT,
+             status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published')),
+             created_at TEXT NOT NULL,
+             updated_at TEXT NOT NULL,
+             published_at TEXT
+           )`
+        ),
+        db.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_posts_status_published
+           ON posts (status, published_at DESC, created_at DESC)`
+        ),
+        db.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_posts_type_status_published
+           ON posts (post_type, status, published_at DESC)`
+        ),
+        db.prepare(
+          `CREATE UNIQUE INDEX IF NOT EXISTS idx_posts_slug
+           ON posts (slug)`
+        ),
+        db.prepare(
+          `CREATE TABLE IF NOT EXISTS admin_config (
+             key TEXT PRIMARY KEY,
+             value TEXT NOT NULL,
+             updated_at TEXT NOT NULL
+           )`
+        ),
+        db.prepare(
+          `CREATE TABLE IF NOT EXISTS rate_limits (
+             key TEXT PRIMARY KEY,
+             count INTEGER NOT NULL,
+             reset_at INTEGER NOT NULL
+           )`
+        ),
+      ]);
+
+      const countRow = await db
+        .prepare('SELECT COUNT(*) AS cnt FROM posts')
+        .first<{ cnt: number }>();
+      const seededFlag = await db
+        .prepare('SELECT value FROM admin_config WHERE key = ? LIMIT 1')
+        .bind('seeded_v1')
+        .first<{ value: string }>();
+
+      if (Number(countRow?.cnt ?? 0) === 0 && !seededFlag) {
+        const now = new Date().toISOString();
+        await db.batch([
+          ...SEED_POSTS.map((p) =>
+            db
+              .prepare(
+                `INSERT OR IGNORE INTO posts (
+                   id, slug, post_type, title, content, image_url, image_public_id, status, created_at, updated_at, published_at
+                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+              )
+              .bind(
+                p.id,
+                p.slug,
+                p.post_type,
+                p.title,
+                p.content,
+                p.image_url,
+                p.image_public_id,
+                p.status,
+                p.created_at,
+                p.updated_at,
+                p.published_at
+              )
+          ),
+          db
+            .prepare(
+              `INSERT OR IGNORE INTO admin_config (key, value, updated_at) VALUES (?, ?, ?)`
+            )
+            .bind('seeded_v1', '1', now),
+        ]);
+      }
+    } catch (err) {
+      d1ReadyPromise = null;
+      console.error('[funny-chobi][db] D1 initialization failed:', err);
+      throw err;
+    }
+  })();
+
+  return d1ReadyPromise;
+}
+
+async function getReadyD1(): Promise<D1Database | null> {
+  const db = getD1();
+  if (!db) return null;
+  await ensureD1Ready(db);
+  return db;
 }
 
 async function readLocalStore(): Promise<LocalStoreData> {
-  const fs = await import('node:fs/promises');
-  const path = await import('node:path');
-  const dataDir = path.resolve(process.cwd(), '.data');
-  const filePath = path.join(dataDir, 'funny-chobi.json');
-
   try {
-    const raw = await fs.readFile(filePath, 'utf8');
-    const parsed = JSON.parse(raw) as LocalStoreData;
-    if (Array.isArray(parsed.posts)) {
-      return {
-        posts: parsed.posts,
-        adminConfig: parsed.adminConfig || {},
-      };
-    }
-  } catch {
-    // Initialize local store on first read
-  }
+    const fs = await import('node:fs/promises');
+    const path = await import('node:path');
+    const dataDir = path.resolve(process.cwd(), '.data');
+    const filePath = path.join(dataDir, 'funny-chobi.json');
 
-  const initial: LocalStoreData = {
-    posts: [...SEED_POSTS],
-    adminConfig: {},
-  };
-  await fs.mkdir(dataDir, { recursive: true });
-  await fs.writeFile(filePath, JSON.stringify(initial, null, 2), 'utf8');
-  return initial;
+    try {
+      const raw = await fs.readFile(filePath, 'utf8');
+      const parsed = JSON.parse(raw) as LocalStoreData;
+      if (Array.isArray(parsed.posts)) {
+        return {
+          posts: parsed.posts,
+          adminConfig: parsed.adminConfig || {},
+        };
+      }
+    } catch {
+      // Initialize local store on first read
+    }
+
+    const initial: LocalStoreData = {
+      posts: [...SEED_POSTS],
+      adminConfig: {},
+    };
+    await fs.mkdir(dataDir, { recursive: true });
+    await fs.writeFile(filePath, JSON.stringify(initial, null, 2), 'utf8');
+    return initial;
+  } catch {
+    // Cloudflare Workers runtime has no writable filesystem; return in-memory store safely
+    return getMemoryStore();
+  }
 }
 
 async function writeLocalStore(data: LocalStoreData): Promise<void> {
-  const fs = await import('node:fs/promises');
-  const path = await import('node:path');
-  const dataDir = path.resolve(process.cwd(), '.data');
-  const filePath = path.join(dataDir, 'funny-chobi.json');
-  await fs.mkdir(dataDir, { recursive: true });
-  await fs.writeFile(filePath, JSON.stringify(data, null, 2), 'utf8');
+  const g = globalThis as Record<symbol, LocalStoreData | undefined>;
+  g[MEMORY_STORE_SYMBOL] = data;
+
+  try {
+    const fs = await import('node:fs/promises');
+    const path = await import('node:path');
+    const dataDir = path.resolve(process.cwd(), '.data');
+    const filePath = path.join(dataDir, 'funny-chobi.json');
+    await fs.mkdir(dataDir, { recursive: true });
+    await fs.writeFile(filePath, JSON.stringify(data, null, 2), 'utf8');
+  } catch {
+    // Ignore filesystem errors in read-only edge runtimes
+  }
 }
 
 function sortPostsReverseChronological(posts: Post[]): Post[] {
@@ -154,7 +309,7 @@ function sortPostsReverseChronological(posts: Post[]): Post[] {
 
 async function ensureUniqueSlug(desiredSlug: string, excludeId?: string): Promise<string> {
   const base = isValidSlug(desiredSlug) ? desiredSlug : generateSlug(desiredSlug);
-  const db = getD1();
+  const db = await getReadyD1();
 
   if (db) {
     let candidate = base;
@@ -185,7 +340,7 @@ async function ensureUniqueSlug(desiredSlug: string, excludeId?: string): Promis
 }
 
 export async function getPublishedPosts(postType?: PostType): Promise<Post[]> {
-  const db = getD1();
+  const db = await getReadyD1();
   if (db) {
     const query = postType
       ? `SELECT id, slug, post_type, title, content, image_url, image_public_id, status, created_at, updated_at, published_at
@@ -211,7 +366,7 @@ export async function getPublishedPosts(postType?: PostType): Promise<Post[]> {
 
 export async function getPublishedPostBySlug(slug: string): Promise<Post | null> {
   if (!isValidSlug(slug)) return null;
-  const db = getD1();
+  const db = await getReadyD1();
   if (db) {
     return db
       .prepare(
@@ -229,7 +384,7 @@ export async function getPublishedPostBySlug(slug: string): Promise<Post | null>
 }
 
 export async function getPublishedCounts(): Promise<{ total: number; image: number; text: number }> {
-  const db = getD1();
+  const db = await getReadyD1();
   if (db) {
     const row = await db
       .prepare(
@@ -261,7 +416,7 @@ export async function getAllPostsAdmin(filters?: {
   postType?: PostType | 'all';
   status?: PostStatus | 'all';
 }): Promise<Post[]> {
-  const db = getD1();
+  const db = await getReadyD1();
   let rows: Post[];
 
   if (db) {
@@ -299,7 +454,7 @@ export async function getAllPostsAdmin(filters?: {
 }
 
 export async function getPostByIdAdmin(id: string): Promise<Post | null> {
-  const db = getD1();
+  const db = await getReadyD1();
   if (db) {
     return db
       .prepare(
@@ -317,7 +472,7 @@ export async function getPostByIdAdmin(id: string): Promise<Post | null> {
 }
 
 export async function getDashboardStats(): Promise<DashboardStats> {
-  const db = getD1();
+  const db = await getReadyD1();
   if (db) {
     const row = await db
       .prepare(
@@ -381,7 +536,7 @@ export async function createPost(input: PostCreateInput): Promise<Post> {
     published_at: input.status === 'published' ? now : null,
   };
 
-  const db = getD1();
+  const db = await getReadyD1();
   if (db) {
     await db
       .prepare(
@@ -463,7 +618,7 @@ export async function updatePost(id: string, input: PostUpdateInput): Promise<Po
     published_at: nextPublishedAt,
   };
 
-  const db = getD1();
+  const db = await getReadyD1();
   if (db) {
     await db
       .prepare(
@@ -499,7 +654,7 @@ export async function deletePost(id: string): Promise<Post | null> {
   const existing = await getPostByIdAdmin(id);
   if (!existing) return null;
 
-  const db = getD1();
+  const db = await getReadyD1();
   if (db) {
     await db.prepare('DELETE FROM posts WHERE id = ?').bind(id).run();
     return existing;
@@ -512,7 +667,7 @@ export async function deletePost(id: string): Promise<Post | null> {
 }
 
 export async function getAdminConfigValue(key: string): Promise<string | null> {
-  const db = getD1();
+  const db = await getReadyD1();
   if (db) {
     const row = await db
       .prepare('SELECT value FROM admin_config WHERE key = ? LIMIT 1')
@@ -527,7 +682,7 @@ export async function getAdminConfigValue(key: string): Promise<string | null> {
 
 export async function setAdminConfigValue(key: string, value: string): Promise<void> {
   const now = new Date().toISOString();
-  const db = getD1();
+  const db = await getReadyD1();
   if (db) {
     await db
       .prepare(
@@ -551,7 +706,7 @@ export async function checkRateLimit(
   windowMs: number
 ): Promise<{ allowed: boolean; retryAfterSec: number }> {
   const now = Date.now();
-  const db = getD1();
+  const db = await getReadyD1();
 
   if (db) {
     try {

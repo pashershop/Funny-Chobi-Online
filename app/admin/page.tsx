@@ -1,9 +1,8 @@
 import AdminAuthView from '@/components/admin/AdminAuthView';
 import AdminDashboardClient from '@/components/admin/AdminDashboardClient';
 import { getAdminAuthState, getAdminSession } from '@/lib/auth';
-import { getCloudflareEnv } from '@/lib/cloudflare';
 import { getCloudinaryConfig } from '@/lib/cloudinary';
-import { getAllPostsAdmin, getDashboardStats } from '@/lib/db';
+import { getAllPostsAdmin, getD1, getDashboardStats } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,9 +26,8 @@ export default async function AdminPage() {
     getDashboardStats(),
   ]);
 
-  const cfEnv = getCloudflareEnv();
   const storageMode = getCloudinaryConfig() ? 'cloudinary' : 'local';
-  const databaseMode = cfEnv.DB ? 'd1' : 'local';
+  const databaseMode = getD1() ? 'd1' : 'local';
 
   return (
     <AdminDashboardClient

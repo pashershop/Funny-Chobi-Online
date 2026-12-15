@@ -27,10 +27,20 @@ export function getEnvVar(name: keyof CloudflareEnv): string | undefined {
 }
 
 export function getSiteUrl(fallbackOrigin?: string): string {
-  const configured =
+  const raw =
     getEnvVar('NEXT_PUBLIC_SITE_URL') ||
     getEnvVar('APP_URL') ||
     fallbackOrigin ||
     'http://localhost:3000';
-  return configured.replace(/\/+$/, '');
+
+  const trimmed = raw.trim().replace(/\/+$/, '');
+  const withScheme =
+    /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+
+  try {
+    const parsed = new URL(withScheme);
+    return parsed.origin;
+  } catch {
+    return 'http://localhost:3000';
+  }
 }

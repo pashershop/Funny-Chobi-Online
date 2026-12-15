@@ -23,8 +23,8 @@ export default async function HomePage() {
 
   const siteUrl = getSiteUrl();
   const logoUrl =
-    process.env.NEXT_PUBLIC_LOGO_URL || '/assets/aistudio/profile_transparent_2048_56f4505c.png';
-  const coverUrl = process.env.NEXT_PUBLIC_COVER_URL || '/images/cover-funny-chobi.jpg';
+    getEnvVar('NEXT_PUBLIC_LOGO_URL') || '/assets/aistudio/profile_transparent_2048_56f4505c.png';
+  const coverUrl = getEnvVar('NEXT_PUBLIC_COVER_URL') || '/images/cover-funny-chobi.jpg';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -34,8 +34,6 @@ export default async function HomePage() {
     description:
       'Independent black-and-white humor publishing platform for curated funny image and text posts.',
   };
-
-  void getEnvVar;
 
   return (
     <>

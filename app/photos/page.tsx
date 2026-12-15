@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import PageFeedLayout from '@/components/PageFeedLayout';
-import { getSiteUrl } from '@/lib/cloudflare';
+import { getEnvVar, getSiteUrl } from '@/lib/cloudflare';
 import { getPublishedCounts, getPublishedPosts } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -22,8 +22,8 @@ export default async function PhotosPage() {
 
   const siteUrl = getSiteUrl();
   const logoUrl =
-    process.env.NEXT_PUBLIC_LOGO_URL || '/assets/aistudio/profile_transparent_2048_56f4505c.png';
-  const coverUrl = process.env.NEXT_PUBLIC_COVER_URL || '/images/cover-funny-chobi.jpg';
+    getEnvVar('NEXT_PUBLIC_LOGO_URL') || '/assets/aistudio/profile_transparent_2048_56f4505c.png';
+  const coverUrl = getEnvVar('NEXT_PUBLIC_COVER_URL') || '/images/cover-funny-chobi.jpg';
 
   return (
     <PageFeedLayout

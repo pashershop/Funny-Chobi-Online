@@ -3,7 +3,7 @@ import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import PageProfileHeader from '@/components/PageProfileHeader';
-import { getSiteUrl } from '@/lib/cloudflare';
+import { getEnvVar, getSiteUrl } from '@/lib/cloudflare';
 import { getPublishedCounts } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -21,8 +21,8 @@ export default async function AboutPage() {
   const counts = await getPublishedCounts();
   const siteUrl = getSiteUrl();
   const logoUrl =
-    process.env.NEXT_PUBLIC_LOGO_URL || '/assets/aistudio/profile_transparent_2048_56f4505c.png';
-  const coverUrl = process.env.NEXT_PUBLIC_COVER_URL || '/images/cover-funny-chobi.jpg';
+    getEnvVar('NEXT_PUBLIC_LOGO_URL') || '/assets/aistudio/profile_transparent_2048_56f4505c.png';
+  const coverUrl = getEnvVar('NEXT_PUBLIC_COVER_URL') || '/images/cover-funny-chobi.jpg';
 
   return (
     <div className="min-h-screen bg-white text-neutral-950">
