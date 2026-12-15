@@ -63,15 +63,15 @@ Secret variables (configured via `wrangler secret put` or local `.env.local`):
 
 ## 5. Build & Deploy with OpenNext Cloudflare
 
-1. Install the Cloudflare adapter & Wrangler in your deployment environment:
-   ```bash
-   npm install -D @opennextjs/cloudflare wrangler
-   ```
-2. Build the Next.js Worker bundle and deploy:
-   ```bash
-   npx @opennextjs/cloudflare build
-   npx wrangler deploy
-   ```
+If deploying from Cloudflare Workers Builds (Git integration):
+- **Build command**: `npx opennextjs-cloudflare build` (or `npm run build` — `scripts/build.mjs` automatically detects `WORKERS_CI` and runs OpenNext)
+- **Deploy command**: `npx wrangler deploy`
+
+If deploying manually from your terminal:
+```bash
+npm install
+npm run deploy
+```
 
 ## 6. Connect a Custom Domain
 

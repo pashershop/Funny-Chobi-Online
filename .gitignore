@@ -1,5 +1,8 @@
 node_modules/
 .next/
+.open-next/
+.wrangler/
+.data/
 coverage/
 .DS_Store
 *.log

@@ -1,19 +1,3 @@
-// OpenNext Cloudflare Adapter Configuration
-// Install @opennextjs/cloudflare when deploying to Cloudflare Workers:
-//   npm install -D @opennextjs/cloudflare wrangler
+import { defineCloudflareConfig } from '@opennextjs/cloudflare';
 
-const config = {
-  default: {
-    override: {
-      wrapper: 'cloudflare-node',
-      converter: 'edge',
-      proxyExternalRequest: 'fetch',
-      incrementalCache: 'dummy',
-      tagCache: 'dummy',
-      queue: 'dummy',
-    },
-  },
-  edgeExternals: ['node:crypto'],
-};
-
-export default config;
+export default defineCloudflareConfig();
