@@ -15,90 +15,16 @@ interface LocalStoreData {
   adminConfig: Record<string, { value: string; updated_at: string }>;
 }
 
-const SEED_POSTS: Post[] = [
-  {
-    id: 'post_seed_001',
-    slug: 'executive-cat-quarterly-review',
-    post_type: 'image',
-    title: null,
-    content: 'He called an emergency 8:00 AM meeting just to ask why the treat budget was flat in Q3.',
-    image_url: '/images/post-cat-ceo.jpg',
-    image_public_id: null,
-    status: 'published',
-    created_at: '2026-12-14T09:00:00.000Z',
-    updated_at: '2026-12-14T09:00:00.000Z',
-    published_at: '2026-12-14T09:00:00.000Z',
-  },
-  {
-    id: 'post_seed_002',
-    slug: 'two-minute-nap-theory',
-    post_type: 'text',
-    title: 'The Two-Minute Nap Illusion',
-    content:
-      'Me: I will close my eyes for literally five minutes.\n\nAlso me waking up: What century is it, why are my shoes still on, and who moved the sun to the wrong side of the sky?',
-    image_url: null,
-    image_public_id: null,
-    status: 'published',
-    created_at: '2026-12-13T16:30:00.000Z',
-    updated_at: '2026-12-13T16:30:00.000Z',
-    published_at: '2026-12-13T16:30:00.000Z',
-  },
-  {
-    id: 'post_seed_003',
-    slug: 'monday-morning-dosage',
-    post_type: 'image',
-    title: null,
-    content:
-      'Left: "Just a small cup to be polite."\nRight: "Do not speak to me until the bucket is empty."',
-    image_url: '/images/post-monday-coffee.jpg',
-    image_public_id: null,
-    status: 'published',
-    created_at: '2026-12-12T11:15:00.000Z',
-    updated_at: '2026-12-12T11:15:00.000Z',
-    published_at: '2026-12-12T11:15:00.000Z',
-  },
-  {
-    id: 'post_seed_004',
-    slug: 'park-gate-head-of-security',
-    post_type: 'image',
-    title: null,
-    content: 'No bread crumbs, no entry. Please step back behind the velvet rope.',
-    image_url: '/images/post-pigeon-security.jpg',
-    image_public_id: null,
-    status: 'published',
-    created_at: '2026-12-11T14:45:00.000Z',
-    updated_at: '2026-12-11T14:45:00.000Z',
-    published_at: '2026-12-11T14:45:00.000Z',
-  },
-  {
-    id: 'post_seed_005',
-    slug: 'replying-per-my-last-email',
-    post_type: 'text',
-    title: 'Modern Corporate Poetry',
-    content:
-      'Writing "Hope this helps!" at the end of an email is the closest modern civilization gets to throwing a polite smoke grenade and walking away in slow motion.',
-    image_url: null,
-    image_public_id: null,
-    status: 'published',
-    created_at: '2026-12-10T18:20:00.000Z',
-    updated_at: '2026-12-10T18:20:00.000Z',
-    published_at: '2026-12-10T18:20:00.000Z',
-  },
-  {
-    id: 'post_seed_006',
-    slug: 'router-prayer-circle',
-    post_type: 'image',
-    title: null,
-    content:
-      'When the meeting starts in 90 seconds and the signal drops to one bar, diplomacy ends and ritual begins.',
-    image_url: '/images/post-wifi-router.jpg',
-    image_public_id: null,
-    status: 'published',
-    created_at: '2026-12-09T20:10:00.000Z',
-    updated_at: '2026-12-09T20:10:00.000Z',
-    published_at: '2026-12-09T20:10:00.000Z',
-  },
-];
+const SEED_POSTS: Post[] = [];
+
+const LEGACY_SEED_IDS = [
+  'post_seed_001',
+  'post_seed_002',
+  'post_seed_003',
+  'post_seed_004',
+  'post_seed_005',
+  'post_seed_006',
+] as const;
 
 const memoryRateLimits = new Map<string, { count: number; resetAt: number }>();
 const MEMORY_STORE_SYMBOL = Symbol.for('funny-chobi-memory-store');
@@ -194,43 +120,23 @@ async function ensureD1Ready(db: D1Database): Promise<void> {
         ),
       ]);
 
-      const countRow = await db
-        .prepare('SELECT COUNT(*) AS cnt FROM posts')
-        .first<{ cnt: number }>();
-      const seededFlag = await db
+      const purgedFlag = await db
         .prepare('SELECT value FROM admin_config WHERE key = ? LIMIT 1')
-        .bind('seeded_v1')
+        .bind('seed_purged_v1')
         .first<{ value: string }>();
 
-      if (Number(countRow?.cnt ?? 0) === 0 && !seededFlag) {
+      if (!purgedFlag) {
         const now = new Date().toISOString();
+        const placeholders = LEGACY_SEED_IDS.map(() => '?').join(', ');
         await db.batch([
-          ...SEED_POSTS.map((p) =>
-            db
-              .prepare(
-                `INSERT OR IGNORE INTO posts (
-                   id, slug, post_type, title, content, image_url, image_public_id, status, created_at, updated_at, published_at
-                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-              )
-              .bind(
-                p.id,
-                p.slug,
-                p.post_type,
-                p.title,
-                p.content,
-                p.image_url,
-                p.image_public_id,
-                p.status,
-                p.created_at,
-                p.updated_at,
-                p.published_at
-              )
-          ),
+          db
+            .prepare(`DELETE FROM posts WHERE id IN (${placeholders})`)
+            .bind(...LEGACY_SEED_IDS),
           db
             .prepare(
-              `INSERT OR IGNORE INTO admin_config (key, value, updated_at) VALUES (?, ?, ?)`
+              `INSERT OR REPLACE INTO admin_config (key, value, updated_at) VALUES (?, ?, ?)`
             )
-            .bind('seeded_v1', '1', now),
+            .bind('seed_purged_v1', '1', now),
         ]);
       }
     } catch (err) {

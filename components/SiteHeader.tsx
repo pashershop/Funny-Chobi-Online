@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Menu, Share2, X } from 'lucide-react';
 import { copyTextSafely } from '@/lib/clipboard';
+import { getImagePlaceholder, resolveBrandProfileSrc } from '@/lib/brand-assets';
 
 interface SiteHeaderProps {
   logoUrl?: string;
@@ -21,13 +22,14 @@ const NAV_ITEMS = [
 ];
 
 export default function SiteHeader({
-  logoUrl = '/assets/aistudio/profile_transparent_2048_56f4505c.png',
+  logoUrl,
   hideWhenProfileVisible = false,
 }: SiteHeaderProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedPage, setCopiedPage] = useState(false);
   const [scrolledPastProfile, setScrolledPastProfile] = useState(false);
+  const profileSrc = resolveBrandProfileSrc(logoUrl);
 
   useEffect(() => {
     if (!hideWhenProfileVisible) return;
@@ -114,9 +116,11 @@ export default function SiteHeader({
         >
           <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white">
             <Image
-              src={logoUrl}
+              src={profileSrc}
               alt="Funny Chobi Logo"
               fill
+              priority
+              placeholder={getImagePlaceholder(profileSrc)}
               sizes="32px"
               className="object-cover"
               referrerPolicy="no-referrer"

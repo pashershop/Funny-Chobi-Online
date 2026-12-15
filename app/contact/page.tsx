@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, Globe, Mail } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import { getImagePlaceholder, resolveBrandProfileSrc } from '@/lib/brand-assets';
 import { getSiteConfig } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const config = getSiteConfig();
+  const profileSrc = resolveBrandProfileSrc(config.logoUrl);
 
   return (
     <div className="min-h-screen bg-white text-neutral-950">
@@ -59,9 +61,11 @@ export default function ContactPage() {
           <div className="flex flex-col gap-4 border-b border-neutral-200 pb-7 sm:flex-row sm:items-center sm:gap-5">
             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white">
               <Image
-                src={config.logoUrl}
+                src={profileSrc}
                 alt="Funny Chobi Logo"
                 fill
+                priority
+                placeholder={getImagePlaceholder(profileSrc)}
                 sizes="64px"
                 className="object-cover"
                 referrerPolicy="no-referrer"

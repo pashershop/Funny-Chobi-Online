@@ -7,6 +7,7 @@ import { ArrowUpRight, ImageOff } from 'lucide-react';
 import type { Post } from '@/types/post';
 import { formatPostDate, getOptimizedImageUrl } from '@/lib/slug';
 import PostShareControls from '@/components/PostShareControls';
+import { getImagePlaceholder, resolveBrandProfileSrc } from '@/lib/brand-assets';
 
 interface PostCardProps {
   post: Post;
@@ -18,7 +19,7 @@ interface PostCardProps {
 export default function PostCard({
   post,
   siteUrl,
-  logoUrl = '/assets/aistudio/profile_transparent_2048_56f4505c.png',
+  logoUrl,
   priorityImage = false,
 }: PostCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -26,6 +27,7 @@ export default function PostCard({
   const dateLabel = formatPostDate(post.published_at || post.created_at);
   const typeLabel = post.post_type === 'image' ? 'Photo' : 'Text';
   const optimizedSrc = post.image_url ? getOptimizedImageUrl(post.image_url, 1200) : null;
+  const profileSrc = resolveBrandProfileSrc(logoUrl);
 
   return (
     <article className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
@@ -37,9 +39,10 @@ export default function PostCard({
             className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white"
           >
             <Image
-              src={logoUrl}
+              src={profileSrc}
               alt="Funny Chobi"
               fill
+              placeholder={getImagePlaceholder(profileSrc)}
               sizes="40px"
               className="object-cover"
               referrerPolicy="no-referrer"

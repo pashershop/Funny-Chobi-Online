@@ -5,6 +5,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Check, Link2, Share2 } from 'lucide-react';
 import { copyTextSafely } from '@/lib/clipboard';
+import {
+  getImagePlaceholder,
+  resolveBrandCoverSrc,
+  resolveBrandProfileSrc,
+} from '@/lib/brand-assets';
 
 export type PageTab = 'posts' | 'photos' | 'text' | 'about';
 
@@ -28,11 +33,13 @@ const emptySubscribe = () => () => {};
 export default function PageProfileHeader({
   activeTab,
   totalPosts,
-  logoUrl = '/assets/aistudio/profile_transparent_2048_56f4505c.png',
-  coverUrl = '/images/cover-funny-chobi.jpg',
+  logoUrl,
+  coverUrl,
   siteUrl,
 }: PageProfileHeaderProps) {
   const [copied, setCopied] = useState(false);
+  const coverSrc = resolveBrandCoverSrc(coverUrl);
+  const profileSrc = resolveBrandProfileSrc(logoUrl);
 
   const shareUrl = useSyncExternalStore(
     emptySubscribe,
@@ -78,10 +85,13 @@ export default function PageProfileHeader({
           {/* Cover Image */}
           <div className="relative aspect-[16/7] w-full overflow-hidden border-b border-neutral-200 bg-neutral-100 sm:aspect-[16/5] sm:rounded-b-xl sm:border-x">
             <Image
-              src={coverUrl}
+              src={coverSrc}
               alt="Funny Chobi Cover"
               fill
               priority
+              fetchPriority="high"
+              loading="eager"
+              placeholder={getImagePlaceholder(coverSrc)}
               sizes="(max-width: 1024px) 100vw, 1024px"
               className="object-cover"
               referrerPolicy="no-referrer"
@@ -95,11 +105,14 @@ export default function PageProfileHeader({
               {/* Circular Avatar overlapping Cover */}
               <div className="relative -mt-14 h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-white bg-white ring-1 ring-neutral-200 sm:-mt-16 sm:h-32 sm:w-32">
                 <Image
-                  src={logoUrl}
+                  src={profileSrc}
                   alt="Funny Chobi Profile"
                   fill
                   priority
-                  sizes="128px"
+                  fetchPriority="high"
+                  loading="eager"
+                  placeholder={getImagePlaceholder(profileSrc)}
+                  sizes="(max-width: 640px) 96px, 128px"
                   className="object-cover"
                   referrerPolicy="no-referrer"
                 />

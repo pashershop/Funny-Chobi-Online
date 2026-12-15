@@ -6,6 +6,7 @@ import { ArrowLeft } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import PostShareControls from '@/components/PostShareControls';
+import { getImagePlaceholder, resolveBrandProfileSrc } from '@/lib/brand-assets';
 import { getEnvVar, getSiteUrl } from '@/lib/cloudflare';
 import { getPublishedPostBySlug } from '@/lib/db';
 import { formatPostDate, getOptimizedImageUrl, truncateText } from '@/lib/slug';
@@ -80,6 +81,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
   const siteUrl = getSiteUrl();
   const logoUrl =
     getEnvVar('NEXT_PUBLIC_LOGO_URL') || '/assets/aistudio/profile_transparent_2048_56f4505c.png';
+  const profileSrc = resolveBrandProfileSrc(logoUrl);
   const dateLabel = formatPostDate(post.published_at || post.created_at);
   const canonicalUrl = `${siteUrl}/post/${post.slug}`;
 
@@ -127,9 +129,10 @@ export default async function PostDetailPage({ params }: PostPageProps) {
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white">
                 <Image
-                  src={logoUrl}
+                  src={profileSrc}
                   alt="Funny Chobi"
                   fill
+                  placeholder={getImagePlaceholder(profileSrc)}
                   sizes="40px"
                   className="object-cover"
                   referrerPolicy="no-referrer"
