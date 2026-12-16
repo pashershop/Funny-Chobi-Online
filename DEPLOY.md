@@ -48,7 +48,7 @@
 ## 4. Configure Environment Variables
 
 Non-secret configuration lives in `wrangler.jsonc` (`vars`):
-- `NEXT_PUBLIC_SITE_URL`: Your production canonical URL (e.g., `https://funnychobi.com`).
+- `NEXT_PUBLIC_SITE_URL`: Your production canonical URL (`https://funnychobi.top`).
 - `NEXT_PUBLIC_LOGO_URL`: Custom logo image URL or `/images/logo-funny-chobi.jpg`.
 - `NEXT_PUBLIC_COVER_URL`: Custom cover image URL or `/images/cover-funny-chobi.jpg`.
 - `ADMIN_USERNAME`: Owner login email or username.
@@ -73,8 +73,11 @@ npm install
 npm run deploy
 ```
 
-## 6. Connect a Custom Domain
+## 6. Connect Custom Domains (`funnychobi.top` & `www.funnychobi.top`)
 
-1. In the Cloudflare Dashboard, go to **Workers & Pages** → **funny-chobi** → **Settings** → **Domains & Routes**.
-2. Click **Add** → **Custom Domain** and enter your domain (e.g., `funnychobi.com` or `www.funnychobi.com`) managed on Cloudflare DNS.
-3. Update `NEXT_PUBLIC_SITE_URL` in `wrangler.jsonc` to match your custom domain (`https://funnychobi.com`) and redeploy so canonical tags, Open Graph previews, and `sitemap.xml` point to your live domain.
+1. Add `funnychobi.top` as a site/zone in Cloudflare Dashboard and point your domain registrar's nameservers to the two Cloudflare nameservers shown for the zone.
+2. Once the zone is active in Cloudflare, open **Workers & Pages** → **funny-chobi** → **Settings** → **Domains & Routes**.
+3. Click **Add** → **Custom Domain** and add `funnychobi.top` (primary domain).
+4. Click **Add** → **Custom Domain** again and add `www.funnychobi.top` (secondary domain; Cloudflare automatically provisions DNS records and Universal SSL certificates for both).
+5. Create a **Redirect Rule** in Cloudflare (**Rules** → **Overview** → **Create rule** → **Redirect Rule**) to permanently 301-redirect `www.funnychobi.top` to `https://funnychobi.top` (Next.js `middleware.ts` also enforces this 301 redirect at the Worker layer).
+6. Ensure **SSL/TLS** encryption mode in Cloudflare is set to **Full (strict)** with **Always Use HTTPS** enabled.

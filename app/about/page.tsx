@@ -6,6 +6,7 @@ import PageProfileHeader from '@/components/PageProfileHeader';
 import { actionButtonClasses } from '@/components/ui/ActionButton';
 import { getEnvVar, getSiteUrl } from '@/lib/cloudflare';
 import { getPublishedCounts } from '@/lib/db';
+import { getSiteConfig } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 export default async function AboutPage() {
   const counts = await getPublishedCounts();
   const siteUrl = getSiteUrl();
+  const siteConfig = getSiteConfig();
   const logoUrl =
     getEnvVar('NEXT_PUBLIC_LOGO_URL') || '/assets/aistudio/profile_transparent_2048_56f4505c.png';
   const coverUrl = getEnvVar('NEXT_PUBLIC_COVER_URL') || '/images/cover-funny-chobi.jpg';
@@ -33,6 +35,7 @@ export default async function AboutPage() {
         totalPosts={counts.total}
         logoUrl={logoUrl}
         coverUrl={coverUrl}
+        instagramUrl={siteConfig.instagramUrl}
         siteUrl={siteUrl}
       />
 

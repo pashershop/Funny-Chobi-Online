@@ -17,7 +17,7 @@
     }
   ],
   "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://funnychobi.com",
+    "NEXT_PUBLIC_SITE_URL": "https://funnychobi.top",
     "NEXT_PUBLIC_LOGO_URL": "/assets/aistudio/profile_transparent_2048_56f4505c.png",
     "NEXT_PUBLIC_COVER_URL": "/images/cover-funny-chobi.jpg",
     "ADMIN_USERNAME": "admin@funnychobi.com",

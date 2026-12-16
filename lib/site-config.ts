@@ -5,10 +5,12 @@ export interface SiteContactConfig {
   tagline: string;
   contactEmail: string;
   facebookUrl: string;
+  instagramUrl: string;
   websiteUrl: string;
   logoUrl: string;
   coverUrl: string;
   privacyPolicyLastUpdated: string;
+  termsLastUpdated: string;
 }
 
 /**
@@ -16,6 +18,7 @@ export interface SiteContactConfig {
  * Update these placeholder values directly or override via Cloudflare / Next.js environment variables:
  * - NEXT_PUBLIC_CONTACT_EMAIL
  * - NEXT_PUBLIC_FACEBOOK_URL
+ * - NEXT_PUBLIC_INSTAGRAM_URL
  * - NEXT_PUBLIC_SITE_URL
  * - NEXT_PUBLIC_LOGO_URL
  * - NEXT_PUBLIC_COVER_URL
@@ -23,12 +26,14 @@ export interface SiteContactConfig {
 export const DEFAULT_SITE_CONFIG = {
   brandName: 'Funny Chobi',
   tagline: 'Dry humor, absurd everyday frames, and oddly relatable monochrome moments.',
-  contactEmail: 'contact@funnychobi.com',
+  contactEmail: 'contact@funnychobi.top',
   facebookUrl: 'https://www.facebook.com/funnychobi',
-  websiteUrl: 'https://funnychobi.com',
+  instagramUrl: 'https://www.instagram.com/funnychobi',
+  websiteUrl: 'https://funnychobi.top',
   logoUrl: '/assets/aistudio/profile_transparent_2048_56f4505c.png',
   coverUrl: '/images/cover-funny-chobi.jpg',
   privacyPolicyLastUpdated: 'December 15, 2026',
+  termsLastUpdated: 'December 15, 2026',
 } as const;
 
 function normalizeHttpUrl(raw: string, fallback: string): string {
@@ -49,6 +54,7 @@ function normalizeHttpUrl(raw: string, fallback: string): string {
 export function getSiteConfig(): SiteContactConfig {
   const envEmail = getEnvVar('NEXT_PUBLIC_CONTACT_EMAIL')?.trim();
   const envFacebook = getEnvVar('NEXT_PUBLIC_FACEBOOK_URL')?.trim();
+  const envInstagram = getEnvVar('NEXT_PUBLIC_INSTAGRAM_URL')?.trim();
   const resolvedSiteUrl = getSiteUrl(DEFAULT_SITE_CONFIG.websiteUrl);
 
   return {
@@ -58,6 +64,9 @@ export function getSiteConfig(): SiteContactConfig {
     facebookUrl: envFacebook
       ? normalizeHttpUrl(envFacebook, DEFAULT_SITE_CONFIG.facebookUrl)
       : DEFAULT_SITE_CONFIG.facebookUrl,
+    instagramUrl: envInstagram
+      ? normalizeHttpUrl(envInstagram, DEFAULT_SITE_CONFIG.instagramUrl)
+      : DEFAULT_SITE_CONFIG.instagramUrl,
     websiteUrl:
       resolvedSiteUrl && resolvedSiteUrl !== 'http://localhost:3000'
         ? resolvedSiteUrl
@@ -65,5 +74,6 @@ export function getSiteConfig(): SiteContactConfig {
     logoUrl: getEnvVar('NEXT_PUBLIC_LOGO_URL') || DEFAULT_SITE_CONFIG.logoUrl,
     coverUrl: getEnvVar('NEXT_PUBLIC_COVER_URL') || DEFAULT_SITE_CONFIG.coverUrl,
     privacyPolicyLastUpdated: DEFAULT_SITE_CONFIG.privacyPolicyLastUpdated,
+    termsLastUpdated: DEFAULT_SITE_CONFIG.termsLastUpdated,
   };
 }

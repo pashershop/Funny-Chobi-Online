@@ -31,7 +31,7 @@ export function getSiteUrl(fallbackOrigin?: string): string {
     getEnvVar('NEXT_PUBLIC_SITE_URL') ||
     getEnvVar('APP_URL') ||
     fallbackOrigin ||
-    'http://localhost:3000';
+    'https://funnychobi.top';
 
   const trimmed = raw.trim().replace(/\/+$/, '');
   const withScheme =
@@ -41,6 +41,6 @@ export function getSiteUrl(fallbackOrigin?: string): string {
     const parsed = new URL(withScheme);
     return parsed.origin;
   } catch {
-    return 'http://localhost:3000';
+    return 'https://funnychobi.top';
   }
 }

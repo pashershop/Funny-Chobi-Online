@@ -26,6 +26,7 @@ export interface CloudflareEnv {
   NEXT_PUBLIC_COVER_URL?: string;
   NEXT_PUBLIC_CONTACT_EMAIL?: string;
   NEXT_PUBLIC_FACEBOOK_URL?: string;
+  NEXT_PUBLIC_INSTAGRAM_URL?: string;
   APP_URL?: string;
   [key: string]: unknown;
 }

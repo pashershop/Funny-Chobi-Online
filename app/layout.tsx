@@ -25,43 +25,45 @@ const ibmMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
-const siteUrl = getSiteUrl();
+export function generateMetadata(): Metadata {
+  const siteUrl = getSiteUrl();
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: 'Funny Chobi — Minimalist Humor & Photo Publishing',
-    template: '%s — Funny Chobi',
-  },
-  description:
-    'Funny Chobi is an independent black-and-white humor publishing platform featuring curated funny image posts and dry two-liners.',
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    type: 'website',
-    siteName: 'Funny Chobi',
-    title: 'Funny Chobi — Minimalist Humor & Photo Publishing',
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: 'Funny Chobi — Minimalist Humor & Photo Publishing',
+      template: '%s — Funny Chobi',
+    },
     description:
-      'Independent black-and-white humor publishing platform featuring curated funny image posts and dry two-liners.',
-    url: siteUrl,
-    images: [
-      {
-        url: '/images/cover-funny-chobi.jpg',
-        width: 1200,
-        height: 675,
-        alt: 'Funny Chobi Cover Banner',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Funny Chobi — Minimalist Humor & Photo Publishing',
-    description:
-      'Independent black-and-white humor publishing platform featuring curated funny image posts and dry two-liners.',
-    images: ['/images/cover-funny-chobi.jpg'],
-  },
-};
+      'Funny Chobi is an independent black-and-white humor publishing platform featuring curated funny image posts and dry two-liners.',
+    alternates: {
+      canonical: '/',
+    },
+    openGraph: {
+      type: 'website',
+      siteName: 'Funny Chobi',
+      title: 'Funny Chobi — Minimalist Humor & Photo Publishing',
+      description:
+        'Independent black-and-white humor publishing platform featuring curated funny image posts and dry two-liners.',
+      url: siteUrl,
+      images: [
+        {
+          url: '/images/cover-funny-chobi.jpg',
+          width: 1200,
+          height: 675,
+          alt: 'Funny Chobi Cover Banner',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Funny Chobi — Minimalist Humor & Photo Publishing',
+      description:
+        'Independent black-and-white humor publishing platform featuring curated funny image posts and dry two-liners.',
+      images: ['/images/cover-funny-chobi.jpg'],
+    },
+  };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

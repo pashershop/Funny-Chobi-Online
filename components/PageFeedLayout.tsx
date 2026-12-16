@@ -16,6 +16,7 @@ interface PageFeedLayoutProps {
   siteUrl: string;
   logoUrl?: string;
   coverUrl?: string;
+  instagramUrl?: string;
   emptyMessage: string;
 }
 
@@ -27,6 +28,7 @@ export default function PageFeedLayout({
   siteUrl,
   logoUrl,
   coverUrl,
+  instagramUrl,
   emptyMessage,
 }: PageFeedLayoutProps) {
   const isPhotosGallery = activeTab === 'photos';
@@ -39,6 +41,7 @@ export default function PageFeedLayout({
         totalPosts={counts.total}
         logoUrl={logoUrl}
         coverUrl={coverUrl}
+        instagramUrl={instagramUrl}
         siteUrl={siteUrl}
       />
 

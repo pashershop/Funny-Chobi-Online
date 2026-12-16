@@ -19,6 +19,7 @@ interface PageProfileHeaderProps {
   totalPosts: number;
   logoUrl?: string;
   coverUrl?: string;
+  instagramUrl?: string;
   siteUrl: string;
 }
 
@@ -36,6 +37,7 @@ export default function PageProfileHeader({
   totalPosts,
   logoUrl,
   coverUrl,
+  instagramUrl = 'https://www.instagram.com/funnychobi',
   siteUrl,
 }: PageProfileHeaderProps) {
   const [copied, setCopied] = useState(false);
@@ -72,12 +74,10 @@ export default function PageProfileHeader({
     await handleCopyUrl();
   };
 
-  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
-    `Funny Chobi — Minimalist Humor Page ${shareUrl}`
-  )}`;
   const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
     shareUrl
   )}`;
+  const compactButtonClass = 'h-8 px-2.5 text-[11px] gap-1 sm:h-9 sm:px-3 sm:text-xs sm:gap-1.5';
 
   return (
     <section className="border-b border-neutral-200 bg-white">
@@ -100,48 +100,60 @@ export default function PageProfileHeader({
           </div>
 
           {/* Profile Identity Row */}
-          <div className="px-4 pt-3 pb-4 sm:px-2 sm:pb-5">
-            <div className="flex min-w-0 flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
-                {/* Circular Avatar overlapping Cover */}
-                <div className="relative -mt-12 h-20 w-20 shrink-0 overflow-hidden rounded-full border-[3px] border-white bg-white ring-1 ring-neutral-200 shadow-xs sm:-mt-14 sm:h-28 sm:w-28">
-                  <Image
-                    src={profileSrc}
-                    alt="Funny Chobi Profile"
-                    fill
-                    priority
-                    fetchPriority="high"
-                    loading="eager"
-                    placeholder={getImagePlaceholder(profileSrc)}
-                    sizes="(max-width: 640px) 80px, 112px"
-                    className="object-cover"
-                    referrerPolicy="no-referrer"
-                  />
+          <div className="px-4 pt-2 pb-4 sm:px-2 sm:pb-5">
+            <div className="flex min-w-0 flex-col gap-3.5 md:flex-row md:items-end md:justify-between">
+              <div className="min-w-0">
+                <div className="flex min-w-0 items-end gap-3.5 sm:gap-4">
+                  {/* Circular Avatar overlapping Cover */}
+                  <div className="relative -mt-10 h-20 w-20 shrink-0 overflow-hidden rounded-full border-[3px] border-white bg-white ring-1 ring-neutral-200 shadow-xs sm:-mt-14 sm:h-28 sm:w-28">
+                    <Image
+                      src={profileSrc}
+                      alt="Funny Chobi Profile"
+                      fill
+                      priority
+                      fetchPriority="high"
+                      loading="eager"
+                      placeholder={getImagePlaceholder(profileSrc)}
+                      sizes="(max-width: 640px) 80px, 112px"
+                      className="object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+
+                  {/* Brand Name + Location strictly on the right of profile picture */}
+                  <div className="min-w-0 pb-1">
+                    <h1 className="truncate font-display text-xl font-bold tracking-tight text-neutral-950 sm:text-[28px] sm:leading-tight">
+                      Funny Chobi
+                    </h1>
+                    <p className="mt-0.5 text-xs font-medium text-neutral-500">
+                      Online • Bangladesh
+                    </p>
+                  </div>
                 </div>
 
-                <div className="min-w-0 pb-0.5">
-                  <h1 className="font-display text-xl font-bold tracking-tight text-neutral-950 sm:text-[28px] sm:leading-tight">
-                    Funny Chobi
-                  </h1>
-                  <p className="mt-1 max-w-lg text-xs leading-relaxed text-neutral-600 sm:text-sm">
-                    Dry humor, absurd everyday frames, and oddly relatable monochrome moments. Curated independently.
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-neutral-500">
-                    <span>Humor &amp; Visual Wit</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">{totalPosts} published posts</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Photos &amp; Text</span>
-                  </div>
+                <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-neutral-700 sm:text-sm">
+                  😄 হাসির দুনিয়ায় স্বাগতম! মজার ছবি, হাসির পোস্ট আর বিনোদনের নতুন ঠিকানা। প্রতিদিন উপভোগ করুন মজার সব কনটেন্ট। হাসুন, শেয়ার করুন, আনন্দ ছড়িয়ে দিন!
+                </p>
+
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-neutral-500">
+                  <span>Humor &amp; Visual Wit</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono tabular-nums">{totalPosts} published posts</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Photos &amp; Text</span>
                 </div>
               </div>
 
-              {/* Compact Page Social Sharing Actions */}
-              <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2 md:shrink-0 md:pb-1">
+              {/* Compact Page Social & Share Actions */}
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2 md:shrink-0 md:flex-nowrap md:pb-1">
                 <button
                   type="button"
                   onClick={handleCopyUrl}
-                  className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
+                  className={actionButtonClasses({
+                    variant: 'secondary',
+                    size: 'sm',
+                    className: compactButtonClass,
+                  })}
                 >
                   {copied ? (
                     <>
@@ -157,32 +169,46 @@ export default function PageProfileHeader({
                 </button>
 
                 <a
-                  href={whatsappHref}
+                  href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
+                  className={actionButtonClasses({
+                    variant: 'secondary',
+                    size: 'sm',
+                    className: compactButtonClass,
+                  })}
                 >
-                  <span>WhatsApp</span>
+                  <span>Instagram</span>
                 </a>
 
-                <a
-                  href={facebookHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
-                >
-                  <span>Facebook</span>
-                </a>
+                <div className="inline-flex shrink-0 items-center gap-1.5 sm:gap-2">
+                  <a
+                    href={facebookHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={actionButtonClasses({
+                      variant: 'secondary',
+                      size: 'sm',
+                      className: compactButtonClass,
+                    })}
+                  >
+                    <span>Facebook</span>
+                  </a>
 
-                <button
-                  type="button"
-                  onClick={handleNativeShare}
-                  aria-label="Share Funny Chobi Page"
-                  className={actionButtonClasses({ variant: 'primary', size: 'sm' })}
-                >
-                  <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Share</span>
-                </button>
+                  <button
+                    type="button"
+                    onClick={handleNativeShare}
+                    aria-label="Share Funny Chobi Page"
+                    className={actionButtonClasses({
+                      variant: 'primary',
+                      size: 'sm',
+                      className: compactButtonClass,
+                    })}
+                  >
+                    <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Share</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

@@ -205,11 +205,11 @@ export default function PrivacyPolicyPage() {
               </h2>
               <p>
                 {config.brandName} includes share buttons and external links to third-party social
-                platforms such as Facebook and WhatsApp, as well as a link to our official Facebook
-                Page. Clicking those links takes you off {config.brandName} to external platforms
-                that we do not control. Each external platform operates under its own terms and
-                privacy policy, and we encourage you to review their policies before sharing
-                information there.
+                platforms such as Facebook, Instagram, and WhatsApp, as well as links to our
+                official social pages. Clicking those links takes you off {config.brandName} to
+                external platforms that we do not control. Each external platform operates under its
+                own terms and privacy policy, and we encourage you to review their policies before
+                sharing information there.
               </p>
             </section>
 

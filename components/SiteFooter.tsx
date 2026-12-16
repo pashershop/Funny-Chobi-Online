@@ -58,6 +58,12 @@ export default function SiteFooter() {
               Privacy Policy
             </Link>
             <Link
+              href="/terms"
+              className="whitespace-nowrap transition-colors hover:text-neutral-950 hover:underline"
+            >
+              Terms &amp; Conditions
+            </Link>
+            <Link
               href="/contact"
               className="whitespace-nowrap transition-colors hover:text-neutral-950 hover:underline"
             >
