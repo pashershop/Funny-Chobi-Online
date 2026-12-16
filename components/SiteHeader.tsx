@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Check, Menu, Share2, X } from 'lucide-react';
 import { copyTextSafely } from '@/lib/clipboard';
 import { getImagePlaceholder, resolveBrandProfileSrc } from '@/lib/brand-assets';
+import { actionButtonClasses } from '@/components/ui/ActionButton';
 
 interface SiteHeaderProps {
   logoUrl?: string;
@@ -108,11 +109,11 @@ export default function SiteHeader({
           : 'sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur-xs'
       }
     >
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-8 px-4 sm:px-6">
-        {/* Zone 1: Brand mark (compatible with custom logo image) */}
+      <div className="mx-auto flex h-14 max-w-5xl min-w-0 items-center justify-between gap-4 px-4 sm:gap-8 sm:px-6">
+        {/* Zone 1: Brand mark */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+          className="flex min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
         >
           <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white">
             <Image
@@ -126,15 +127,15 @@ export default function SiteHeader({
               referrerPolicy="no-referrer"
             />
           </span>
-          <span className="font-display text-lg font-bold tracking-tight text-neutral-950">
+          <span className="font-display text-[17px] font-bold tracking-tight text-neutral-950">
             Funny Chobi
           </span>
         </Link>
 
-        {/* Zone 2: Clean single-line text navigation */}
+        {/* Zone 2: Balanced single-line desktop navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-6 md:flex"
+          className="hidden min-w-0 items-center gap-6 md:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive =
@@ -145,10 +146,11 @@ export default function SiteHeader({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap shrink-0 py-1 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950 ${
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative whitespace-nowrap shrink-0 py-1.5 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950 ${
                   isActive
-                    ? 'border-b-2 border-neutral-950 font-semibold text-neutral-950'
-                    : 'text-neutral-600 hover:text-neutral-950'
+                    ? 'font-semibold text-neutral-950 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:bg-neutral-950'
+                    : 'font-medium text-neutral-600 hover:text-neutral-950'
                 }`}
               >
                 {item.label}
@@ -157,22 +159,26 @@ export default function SiteHeader({
           })}
         </nav>
 
-        {/* Zone 3: Single primary action on desktop + mobile toggle */}
+        {/* Zone 3: Compact action + mobile menu toggle */}
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={handleSharePage}
-            className="hidden min-h-[40px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md border border-neutral-950 bg-neutral-950 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 md:inline-flex"
+            className={actionButtonClasses({
+              variant: 'primary',
+              size: 'sm',
+              className: 'hidden md:inline-flex',
+            })}
           >
             {copiedPage ? (
               <>
-                <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Link Copied</span>
+                <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Copied</span>
               </>
             ) : (
               <>
-                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Share Page</span>
+                <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Share</span>
               </>
             )}
           </button>
@@ -181,13 +187,13 @@ export default function SiteHeader({
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-neutral-200 text-neutral-950 transition-colors hover:bg-neutral-100 md:hidden"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-950 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 md:hidden"
           >
             {mobileMenuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -214,27 +220,44 @@ export default function SiteHeader({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex min-h-[44px] items-center rounded-md px-3 text-sm ${
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`flex h-10 items-center rounded-lg px-3 text-sm whitespace-nowrap transition-colors ${
                       isActive
                         ? 'bg-neutral-100 font-semibold text-neutral-950'
-                        : 'text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950'
+                        : 'font-medium text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950'
                     }`}
                   >
                     {item.label}
                   </Link>
                 );
               })}
-              <button
-                type="button"
-                onClick={() => {
-                  handleSharePage();
-                  setMobileMenuOpen(false);
-                }}
-                className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-neutral-950 px-4 text-sm font-semibold text-white"
-              >
-                <Share2 className="h-4 w-4" aria-hidden="true" />
-                <span>{copiedPage ? 'Link Copied' : 'Share Page'}</span>
-              </button>
+
+              <div className="mt-2 border-t border-neutral-100 pt-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleSharePage();
+                    setMobileMenuOpen(false);
+                  }}
+                  className={actionButtonClasses({
+                    variant: 'primary',
+                    size: 'sm',
+                    fullWidth: true,
+                  })}
+                >
+                  {copiedPage ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>Link Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>Share Page</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </nav>
           </motion.div>
         )}

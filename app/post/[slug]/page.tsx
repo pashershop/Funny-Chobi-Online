@@ -6,6 +6,7 @@ import { ArrowLeft } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import PostShareControls from '@/components/PostShareControls';
+import { actionButtonClasses } from '@/components/ui/ActionButton';
 import { getImagePlaceholder, resolveBrandProfileSrc } from '@/lib/brand-assets';
 import { getEnvVar, getSiteUrl } from '@/lib/cloudflare';
 import { getPublishedPostBySlug } from '@/lib/db';
@@ -116,18 +117,18 @@ export default async function PostDetailPage({ params }: PostPageProps) {
         <div className="mb-5">
           <Link
             href="/"
-            className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-950"
+            className={actionButtonClasses({ variant: 'ghost', size: 'sm', className: '-ml-2.5' })}
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Back to Funny Chobi</span>
           </Link>
         </div>
 
-        <article className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
+        <article className="min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
           {/* Header */}
-          <header className="flex items-center justify-between gap-4 border-b border-neutral-200 px-5 py-4 sm:px-6">
-            <div className="flex items-center gap-3">
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white">
+          <header className="flex min-w-0 items-center justify-between gap-4 border-b border-neutral-200 px-4 py-3.5 sm:px-6">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white sm:h-10 sm:w-10">
                 <Image
                   src={profileSrc}
                   alt="Funny Chobi"
@@ -138,8 +139,8 @@ export default async function PostDetailPage({ params }: PostPageProps) {
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div>
-                <p className="text-sm font-semibold text-neutral-950">Funny Chobi</p>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-neutral-950">Funny Chobi</p>
                 <div className="flex items-center gap-1.5 text-xs text-neutral-500">
                   <time dateTime={post.published_at || post.created_at} className="tabular-nums">
                     {dateLabel}
@@ -150,44 +151,45 @@ export default async function PostDetailPage({ params }: PostPageProps) {
               </div>
             </div>
 
-            <span className="hidden font-mono text-xs text-neutral-400 sm:inline">
+            <span className="hidden max-w-[200px] truncate font-mono text-xs text-neutral-400 sm:inline">
               /post/{post.slug}
             </span>
           </header>
 
           {/* Body */}
           {post.post_type === 'image' ? (
-            <div>
+            <div className="min-w-0">
               {post.content.trim() && (
-                <div className="px-5 py-4 sm:px-6">
-                  <h1 className="font-sans text-lg font-normal leading-relaxed text-neutral-950 whitespace-pre-line">
+                <div className="px-4 py-4 sm:px-6">
+                  <h1 className="break-words font-sans text-base font-normal leading-relaxed text-neutral-950 whitespace-pre-line sm:text-lg">
                     {post.content}
                   </h1>
                 </div>
               )}
 
               {post.image_url && (
-                <div className="relative aspect-[4/3] w-full border-y border-neutral-200 bg-neutral-100">
+                <div className="border-y border-neutral-100 bg-neutral-50">
                   <Image
                     src={getOptimizedImageUrl(post.image_url, 1400)}
                     alt={post.content.slice(0, 120) || 'Funny Chobi photo post'}
-                    fill
+                    width={1400}
+                    height={1050}
                     priority
                     sizes="(max-width: 768px) 100vw, 768px"
-                    className="object-contain bg-neutral-50"
+                    className="mx-auto h-auto max-h-[75vh] w-full object-contain"
                     referrerPolicy="no-referrer"
                   />
                 </div>
               )}
             </div>
           ) : (
-            <div className="px-5 py-6 sm:px-6 sm:py-8">
+            <div className="min-w-0 px-4 py-6 sm:px-6 sm:py-8">
               {post.title && (
-                <h1 className="mb-3 font-display text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
+                <h1 className="mb-3 break-words font-display text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
                   {post.title}
                 </h1>
               )}
-              <div className="text-[17px] leading-[1.7] text-neutral-900 whitespace-pre-line">
+              <div className="break-words text-[16px] leading-[1.7] text-neutral-900 whitespace-pre-line sm:text-[17px]">
                 {post.content}
               </div>
             </div>
@@ -196,7 +198,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
           {/* Share & Utility Section */}
           <section
             aria-label="Share and Save Controls"
-            className="border-t border-neutral-200 bg-neutral-50/70 px-5 py-5 sm:px-6"
+            className="border-t border-neutral-200 bg-neutral-50/70 px-4 py-4 sm:px-6 sm:py-5"
           >
             <h2 className="mb-3 font-display text-sm font-bold text-neutral-950">
               Save &amp; Share

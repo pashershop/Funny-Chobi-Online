@@ -8,6 +8,7 @@ import type { Post } from '@/types/post';
 import { formatPostDate, getOptimizedImageUrl } from '@/lib/slug';
 import PostShareControls from '@/components/PostShareControls';
 import { getImagePlaceholder, resolveBrandProfileSrc } from '@/lib/brand-assets';
+import { actionButtonClasses } from '@/components/ui/ActionButton';
 
 interface PostCardProps {
   post: Post;
@@ -30,20 +31,20 @@ export default function PostCard({
   const profileSrc = resolveBrandProfileSrc(logoUrl);
 
   return (
-    <article className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
+    <article className="min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
       {/* Post Header */}
-      <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
+      <header className="flex min-w-0 items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/"
-            className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white"
+            className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white"
           >
             <Image
               src={profileSrc}
               alt="Funny Chobi"
               fill
               placeholder={getImagePlaceholder(profileSrc)}
-              sizes="40px"
+              sizes="36px"
               className="object-cover"
               referrerPolicy="no-referrer"
             />
@@ -68,18 +69,18 @@ export default function PostCard({
         <Link
           href={`/post/${post.slug}`}
           aria-label={`Open post ${post.title || post.slug}`}
-          className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950"
+          className={actionButtonClasses({ variant: 'ghost', size: 'xs' })}
         >
           <span>Open</span>
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </Link>
-      </div>
+      </header>
 
       {/* Image Post Content */}
       {post.post_type === 'image' && (
-        <div>
+        <div className="min-w-0">
           {post.content.trim() && (
-            <p className="px-4 pb-3.5 text-[15px] leading-relaxed text-neutral-900 whitespace-pre-line sm:px-5">
+            <p className="break-words px-4 pb-3.5 text-[15px] leading-relaxed text-neutral-900 whitespace-pre-line sm:px-5">
               {post.content}
             </p>
           )}
@@ -89,21 +90,22 @@ export default function PostCard({
             className="block border-t border-neutral-100 bg-neutral-50"
           >
             {optimizedSrc && !imageFailed ? (
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+              <div className="w-full overflow-hidden bg-neutral-50">
                 <Image
                   src={optimizedSrc}
                   alt={post.content.slice(0, 120) || 'Funny Chobi image post'}
-                  fill
+                  width={1200}
+                  height={900}
                   priority={priorityImage}
                   sizes="(max-width: 768px) 100vw, 680px"
-                  className="object-cover transition-transform duration-200 hover:scale-[1.01]"
+                  className="h-auto max-h-[540px] w-full object-contain"
                   referrerPolicy="no-referrer"
                   onError={() => setImageFailed(true)}
                 />
               </div>
             ) : (
-              <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-neutral-100 px-6 text-center text-neutral-500">
-                <ImageOff className="h-7 w-7" aria-hidden="true" />
+              <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-neutral-50 px-6 text-center text-neutral-500">
+                <ImageOff className="h-6 w-6" aria-hidden="true" />
                 <p className="text-xs font-medium">Image preview unavailable</p>
               </div>
             )}
@@ -113,21 +115,21 @@ export default function PostCard({
 
       {/* Text Post Content */}
       {post.post_type === 'text' && (
-        <div className="px-4 pb-5 pt-1 sm:px-5">
+        <div className="min-w-0 px-4 pt-0.5 pb-4 sm:px-5 sm:pb-5">
           {post.title && (
-            <h2 className="mb-2.5 font-display text-xl font-bold tracking-tight text-neutral-950">
+            <h2 className="mb-2 break-words font-display text-lg font-bold tracking-tight text-neutral-950 sm:text-xl">
               <Link href={`/post/${post.slug}`} className="hover:underline">
                 {post.title}
               </Link>
             </h2>
           )}
-          <div className="text-[16px] leading-[1.68] text-neutral-900 whitespace-pre-line">
+          <div className="break-words text-[15px] leading-[1.68] text-neutral-900 whitespace-pre-line sm:text-[16px]">
             {post.content}
           </div>
         </div>
       )}
 
-      {/* Action Footer */}
+      {/* Action Toolbar */}
       <PostShareControls post={post} siteUrl={siteUrl} variant="card" />
     </article>
   );

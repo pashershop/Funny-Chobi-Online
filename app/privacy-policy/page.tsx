@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import { actionButtonClasses } from '@/components/ui/ActionButton';
 import { getSiteConfig } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
@@ -39,26 +40,24 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-screen bg-white text-neutral-950">
       <SiteHeader logoUrl={config.logoUrl} />
 
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <div className="mb-6">
+      <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
+        <div className="mb-5">
           <Link
             href="/"
-            className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-950"
+            className={actionButtonClasses({ variant: 'ghost', size: 'sm', className: '-ml-2.5' })}
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
         </div>
 
-        <article className="rounded-xl border border-neutral-200 bg-white p-6 sm:p-10">
-          <header className="border-b border-neutral-200 pb-6">
-            <p className="font-mono text-xs uppercase tracking-wider text-neutral-500">
-              Legal &amp; Transparency
-            </p>
-            <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl">
+        <article className="rounded-xl border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-8">
+          <header className="border-b border-neutral-200 pb-5">
+            <p className="text-xs font-medium text-neutral-500">Legal &amp; Transparency</p>
+            <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
               Privacy Policy
             </h1>
-            <p className="mt-3 font-mono text-xs text-neutral-600">
+            <p className="mt-2 font-mono text-xs text-neutral-600">
               Last Updated: {config.privacyPolicyLastUpdated}
             </p>
           </header>

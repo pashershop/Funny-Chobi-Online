@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from 'react';
 import { Check, Copy, Download, ExternalLink, Link2, Share2 } from 'lucide-react';
 import type { Post } from '@/types/post';
 import { copyTextSafely } from '@/lib/clipboard';
+import { actionButtonClasses } from '@/components/ui/ActionButton';
 
 interface PostShareControlsProps {
   post: Post;
@@ -33,9 +34,7 @@ export default function PostShareControls({
   const postPath = `/post/${post.slug}`;
   const fullUrl = `${origin}${postPath}`;
 
-  const textPayload = post.title
-    ? `${post.title}\n\n${post.content}`
-    : post.content;
+  const textPayload = post.title ? `${post.title}\n\n${post.content}` : post.content;
 
   const shareText = post.title
     ? `${post.title} — Funny Chobi`
@@ -95,7 +94,6 @@ export default function PostShareControls({
       anchor.remove();
       setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
     } catch {
-      // Fallback: trigger direct attachment download endpoint
       try {
         const fallbackAnchor = document.createElement('a');
         fallbackAnchor.href = downloadEndpoint;
@@ -129,52 +127,57 @@ export default function PostShareControls({
 
   if (variant === 'detail') {
     return (
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2.5">
+      <div className="min-w-0 space-y-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           {post.post_type === 'image' && (
             <button
               type="button"
               onClick={handleDownloadImage}
               disabled={downloading}
-              className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap shrink-0 rounded-md bg-neutral-950 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:opacity-60"
+              className={actionButtonClasses({ variant: 'primary', size: 'sm' })}
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>{downloading ? 'Downloading…' : 'Download Image'}</span>
+              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{downloading ? 'Saving…' : 'Download'}</span>
+            </button>
+          )}
+
+          {post.content.trim() && (
+            <button
+              type="button"
+              onClick={handleCopyText}
+              className={actionButtonClasses({
+                variant: post.post_type === 'text' ? 'primary' : 'secondary',
+                size: 'sm',
+              })}
+            >
+              {copiedText ? (
+                <>
+                  <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{post.post_type === 'image' ? 'Copy Caption' : 'Copy Text'}</span>
+                </>
+              )}
             </button>
           )}
 
           <button
             type="button"
-            onClick={handleCopyText}
-            className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap shrink-0 rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-950 transition-colors hover:bg-neutral-100"
-          >
-            {copiedText ? (
-              <>
-                <Check className="h-4 w-4" aria-hidden="true" />
-                <span>Text Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy className="h-4 w-4" aria-hidden="true" />
-                <span>{post.post_type === 'image' ? 'Copy Caption' : 'Copy Text'}</span>
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
             onClick={handleCopyLink}
-            className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap shrink-0 rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-950 transition-colors hover:bg-neutral-100"
+            className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
           >
             {copiedLink ? (
               <>
-                <Check className="h-4 w-4" aria-hidden="true" />
-                <span>URL Copied</span>
+                <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Link Copied</span>
               </>
             ) : (
               <>
-                <Link2 className="h-4 w-4" aria-hidden="true" />
-                <span>Copy Post URL</span>
+                <Link2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Copy Link</span>
               </>
             )}
           </button>
@@ -182,9 +185,9 @@ export default function PostShareControls({
           <button
             type="button"
             onClick={handleNativeShare}
-            className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap shrink-0 rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-neutral-950 transition-colors hover:bg-neutral-100"
+            className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
           >
-            <Share2 className="h-4 w-4" aria-hidden="true" />
+            <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Share</span>
           </button>
 
@@ -192,20 +195,20 @@ export default function PostShareControls({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:bg-neutral-50"
+            className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
           >
             <span>WhatsApp</span>
-            <ExternalLink className="h-3.5 w-3.5 text-neutral-500" aria-hidden="true" />
+            <ExternalLink className="h-3 w-3 shrink-0 text-neutral-500" aria-hidden="true" />
           </a>
 
           <a
             href={facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:bg-neutral-50"
+            className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
           >
             <span>Facebook</span>
-            <ExternalLink className="h-3.5 w-3.5 text-neutral-500" aria-hidden="true" />
+            <ExternalLink className="h-3 w-3 shrink-0 text-neutral-500" aria-hidden="true" />
           </a>
         </div>
 
@@ -219,35 +222,33 @@ export default function PostShareControls({
   }
 
   return (
-    <div className="border-t border-neutral-200">
-      <div className="grid grid-cols-3 divide-x divide-neutral-200">
+    <div className="min-w-0 border-t border-neutral-100">
+      <div className="flex min-w-0 flex-wrap items-center gap-2 px-4 py-2.5 sm:px-5">
         {post.post_type === 'image' ? (
           <button
             type="button"
             onClick={handleDownloadImage}
             disabled={downloading}
-            className="flex min-h-[44px] items-center justify-center gap-2 px-2 py-2.5 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-100 disabled:opacity-60 sm:text-sm"
+            className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
           >
-            <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="truncate">
-              {downloading ? 'Saving…' : 'Download Image'}
-            </span>
+            <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{downloading ? 'Saving…' : 'Download'}</span>
           </button>
         ) : (
           <button
             type="button"
             onClick={handleCopyText}
-            className="flex min-h-[44px] items-center justify-center gap-2 px-2 py-2.5 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-100 sm:text-sm"
+            className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
           >
             {copiedText ? (
               <>
-                <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">Copied</span>
+                <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Copied</span>
               </>
             ) : (
               <>
-                <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">Copy Text</span>
+                <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Copy Text</span>
               </>
             )}
           </button>
@@ -256,17 +257,17 @@ export default function PostShareControls({
         <button
           type="button"
           onClick={handleCopyLink}
-          className="flex min-h-[44px] items-center justify-center gap-2 px-2 py-2.5 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-100 sm:text-sm"
+          className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
         >
           {copiedLink ? (
             <>
-              <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">Link Copied</span>
+              <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Copied</span>
             </>
           ) : (
             <>
-              <Link2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">Copy Link</span>
+              <Link2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Copy Link</span>
             </>
           )}
         </button>
@@ -275,22 +276,22 @@ export default function PostShareControls({
           type="button"
           onClick={handleNativeShare}
           aria-expanded={shareOpen}
-          className="flex min-h-[44px] items-center justify-center gap-2 px-2 py-2.5 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-100 sm:text-sm"
+          className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
         >
-          <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="truncate">Share</span>
+          <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>Share</span>
         </button>
       </div>
 
       {shareOpen && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-neutral-200 bg-neutral-50 px-4 py-2.5 text-xs">
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-neutral-100 bg-neutral-50/80 px-4 py-2.5 text-xs sm:px-5">
           <span className="font-medium text-neutral-600">Share this post:</span>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[36px] items-center rounded-md border border-neutral-300 bg-white px-3 font-semibold text-neutral-900 hover:bg-neutral-100"
+              className={actionButtonClasses({ variant: 'secondary', size: 'xs' })}
             >
               WhatsApp
             </a>
@@ -298,14 +299,14 @@ export default function PostShareControls({
               href={facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[36px] items-center rounded-md border border-neutral-300 bg-white px-3 font-semibold text-neutral-900 hover:bg-neutral-100"
+              className={actionButtonClasses({ variant: 'secondary', size: 'xs' })}
             >
               Facebook
             </a>
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex min-h-[36px] items-center rounded-md border border-neutral-300 bg-white px-3 font-semibold text-neutral-900 hover:bg-neutral-100"
+              className={actionButtonClasses({ variant: 'secondary', size: 'xs' })}
             >
               {copiedLink ? 'Copied' : 'Copy URL'}
             </button>
@@ -314,7 +315,7 @@ export default function PostShareControls({
       )}
 
       {downloadError && (
-        <p className="border-t border-neutral-200 px-4 py-2 text-xs text-red-700" role="alert">
+        <p className="border-t border-neutral-100 px-4 py-2 text-xs text-red-700 sm:px-5" role="alert">
           {downloadError}
         </p>
       )}
