@@ -25,15 +25,15 @@ export interface SiteContactConfig {
  */
 export const DEFAULT_SITE_CONFIG = {
   brandName: 'Funny Chobi',
-  tagline: 'Dry humor, absurd everyday frames, and oddly relatable monochrome moments.',
+  tagline: 'হাসুন, শেয়ার করুন!',
   contactEmail: 'contact@funnychobi.top',
   facebookUrl: 'https://www.facebook.com/funnychobi',
   instagramUrl: 'https://www.instagram.com/funnychobi',
   websiteUrl: 'https://funnychobi.top',
   logoUrl: '/assets/aistudio/profile_transparent_2048_56f4505c.png',
   coverUrl: '/images/cover-funny-chobi.jpg',
-  privacyPolicyLastUpdated: 'December 15, 2026',
-  termsLastUpdated: 'December 15, 2026',
+  privacyPolicyLastUpdated: '১৫ ডিসেম্বর ২০২৬',
+  termsLastUpdated: '১৫ ডিসেম্বর ২০২৬',
 } as const;
 
 function normalizeHttpUrl(raw: string, fallback: string): string {

@@ -11,11 +11,21 @@ import { getSiteConfig } from '@/lib/site-config';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'About',
+  title: 'পরিচিতি',
   description:
-    'Learn about Funny Chobi — an independent minimalist humor page built for crisp visual jokes and shareable two-liners.',
+    'Funny Chobi সম্পর্কে জানুন — বাংলাদেশের দর্শকদের জন্য নির্মিত মজার ছবি, বাংলা মিম ও হাসির পোস্টের স্বাধীন প্রকাশনা।',
+  keywords: ['Funny Chobi পরিচিতি', 'বাংলা মিম পেজ', 'হাসুন শেয়ার করুন'],
   alternates: {
     canonical: '/about',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'bn_BD',
+    siteName: 'Funny Chobi',
+    title: 'পরিচিতি — Funny Chobi',
+    description:
+      'Funny Chobi সম্পর্কে জানুন — হাসুন, শেয়ার করুন! বাংলাদেশের মজার ছবি ও হাসির পোস্টের পরিচ্ছন্ন ঠিকানা।',
+    url: '/about',
   },
 };
 
@@ -43,21 +53,21 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-2xl space-y-6 rounded-xl border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-8">
           <div>
             <h2 className="font-display text-xl font-bold tracking-tight text-neutral-950 sm:text-2xl">
-              About Funny Chobi
+              Funny Chobi সম্পর্কে
             </h2>
             <p className="mt-2.5 text-[15px] leading-relaxed text-neutral-700">
-              Funny Chobi is an independent, distraction-free humor publishing page. Instead of noisy comment threads, algorithmic feeds, or popups, every post is edited and published directly by the page owner in crisp black and white.
+              Funny Chobi বাংলাদেশের মানুষের দৈনন্দিন জীবনের হাস্যরস, বাংলা মিম, মজার ছবি এবং ছোট ছোট হাসির পোস্ট নিয়ে তৈরি একটি স্বাধীন ও ঝামেলামুক্ত প্রকাশনা। অযথা পপআপ বা জটিল কমেন্ট সেকশনের বদলে এখানে প্রতিটি পোস্ট যত্নসহকারে সাজানো হয়, যাতে আপনি সহজেই উপভোগ করতে ও শেয়ার করতে পারেন।
             </p>
           </div>
 
           <div className="border-t border-neutral-100 pt-5">
             <h3 className="font-display text-base font-bold text-neutral-950">
-              What you can do here
+              এখানে যা করতে পারবেন
             </h3>
-            <ul className="mt-2.5 space-y-2 text-sm leading-relaxed text-neutral-700">
-              <li>Browse reverse-chronological photo jokes and short text posts.</li>
-              <li>Download high-resolution images cleanly with one click.</li>
-              <li>Copy formatted text posts or direct links to share on WhatsApp and Facebook.</li>
+            <ul className="mt-2.5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-neutral-700">
+              <li>নতুন থেকে পুরোনো ক্রমানুসারে বাংলা মজার ছবি, মিম ও ছোট হাসির পোস্ট পড়ুন।</li>
+              <li>এক ক্লিকেই পরিষ্কার ও পূর্ণ রেজোলিউশনের ছবি ডাউনলোড করুন।</li>
+              <li>সহজে লেখা বা ক্যাপশন কপি করুন এবং WhatsApp ও Facebook-এ সরাসরি শেয়ার করুন।</li>
             </ul>
           </div>
 
@@ -66,28 +76,28 @@ export default async function AboutPage() {
               <p className="font-mono text-xl font-medium tabular-nums text-neutral-950 sm:text-2xl">
                 {counts.total}
               </p>
-              <p className="mt-0.5 text-xs text-neutral-500">Published Posts</p>
+              <p className="mt-0.5 text-xs text-neutral-500">প্রকাশিত পোস্ট</p>
             </div>
             <div>
               <p className="font-mono text-xl font-medium tabular-nums text-neutral-950 sm:text-2xl">
                 {counts.image}
               </p>
-              <p className="mt-0.5 text-xs text-neutral-500">Photo Posts</p>
+              <p className="mt-0.5 text-xs text-neutral-500">ছবির পোস্ট</p>
             </div>
             <div>
               <p className="font-mono text-xl font-medium tabular-nums text-neutral-950 sm:text-2xl">
                 {counts.text}
               </p>
-              <p className="mt-0.5 text-xs text-neutral-500">Text Posts</p>
+              <p className="mt-0.5 text-xs text-neutral-500">টেক্সট পোস্ট</p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 border-t border-neutral-100 pt-5">
             <Link href="/" className={actionButtonClasses({ variant: 'primary', size: 'sm' })}>
-              Browse Latest Posts
+              সর্বশেষ পোস্ট দেখুন
             </Link>
             <Link href="/photos" className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}>
-              Explore Photos
+              ছবিগুলো দেখুন
             </Link>
           </div>
         </div>

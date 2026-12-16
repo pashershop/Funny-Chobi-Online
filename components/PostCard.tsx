@@ -26,7 +26,7 @@ export default function PostCard({
   const [imageFailed, setImageFailed] = useState(false);
 
   const dateLabel = formatPostDate(post.published_at || post.created_at);
-  const typeLabel = post.post_type === 'image' ? 'Photo' : 'Text';
+  const typeLabel = post.post_type === 'image' ? 'ছবি' : 'টেক্সট পোস্ট';
   const optimizedSrc = post.image_url ? getOptimizedImageUrl(post.image_url, 1200) : null;
   const profileSrc = resolveBrandProfileSrc(logoUrl);
 
@@ -68,10 +68,10 @@ export default function PostCard({
 
         <Link
           href={`/post/${post.slug}`}
-          aria-label={`Open post ${post.title || post.slug}`}
+          aria-label={`পোস্ট খুলুন: ${post.title || post.slug}`}
           className={actionButtonClasses({ variant: 'ghost', size: 'xs' })}
         >
-          <span>Open</span>
+          <span>খুলুন</span>
           <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         </Link>
       </header>
@@ -93,7 +93,7 @@ export default function PostCard({
               <div className="w-full overflow-hidden bg-neutral-50">
                 <Image
                   src={optimizedSrc}
-                  alt={post.content.slice(0, 120) || 'Funny Chobi image post'}
+                  alt={post.content.slice(0, 120) || 'Funny Chobi মজার ছবির পোস্ট'}
                   width={1200}
                   height={900}
                   priority={priorityImage}
@@ -106,7 +106,7 @@ export default function PostCard({
             ) : (
               <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-neutral-50 px-6 text-center text-neutral-500">
                 <ImageOff className="h-6 w-6" aria-hidden="true" />
-                <p className="text-xs font-medium">Image preview unavailable</p>
+                <p className="text-xs font-medium">ছবির প্রিভিউ পাওয়া যায়নি</p>
               </div>
             )}
           </Link>

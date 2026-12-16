@@ -12,26 +12,28 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Contact Us | Funny Chobi',
+    absolute: 'যোগাযোগ | Funny Chobi',
   },
   description:
-    'Get in touch with Funny Chobi via direct email or visit our official Facebook Page for general questions, feedback, or copyright inquiries.',
+    'যেকোনো প্রশ্ন, মতামত বা কপিরাইট সংক্রান্ত তথ্যের জন্য সরাসরি ইমেইল বা Facebook পেজের মাধ্যমে Funny Chobi-এর সাথে যোগাযোগ করুন।',
+  keywords: ['Funny Chobi যোগাযোগ', 'বাংলা মিম পেজ যোগাযোগ', 'যোগাযোগ ইমেইল'],
   alternates: {
     canonical: '/contact',
   },
   openGraph: {
     type: 'website',
+    locale: 'bn_BD',
     siteName: 'Funny Chobi',
-    title: 'Contact Us | Funny Chobi',
+    title: 'যোগাযোগ | Funny Chobi',
     description:
-      'Contact Funny Chobi directly via email or connect through our official Facebook Page.',
+      'সরাসরি ইমেইল অথবা আমাদের অফিসিয়াল Facebook পেজের মাধ্যমে Funny Chobi-এর সাথে যোগাযোগ করুন।',
     url: '/contact',
   },
   twitter: {
     card: 'summary',
-    title: 'Contact Us | Funny Chobi',
+    title: 'যোগাযোগ | Funny Chobi',
     description:
-      'Contact Funny Chobi directly via email or connect through our official Facebook Page.',
+      'সরাসরি ইমেইল অথবা আমাদের অফিসিয়াল Facebook পেজের মাধ্যমে Funny Chobi-এর সাথে যোগাযোগ করুন।',
   },
 };
 
@@ -50,7 +52,7 @@ export default function ContactPage() {
             className={actionButtonClasses({ variant: 'ghost', size: 'sm', className: '-ml-2.5' })}
           >
             <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Back to Home</span>
+            <span>হোমে ফিরে যান</span>
           </Link>
         </div>
 
@@ -63,7 +65,7 @@ export default function ContactPage() {
             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white sm:h-16 sm:w-16">
               <Image
                 src={profileSrc}
-                alt="Funny Chobi Logo"
+                alt="Funny Chobi লোগো"
                 fill
                 priority
                 placeholder={getImagePlaceholder(profileSrc)}
@@ -74,16 +76,15 @@ export default function ContactPage() {
             </div>
 
             <div className="min-w-0">
-              <p className="text-xs font-medium text-neutral-500">Get in Touch</p>
+              <p className="text-xs font-medium text-neutral-500">সরাসরি যোগাযোগ</p>
               <h1
                 id="contact-heading"
                 className="mt-1 font-display text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl"
               >
-                Contact {config.brandName}
+                {config.brandName}-এর সাথে যোগাযোগ করুন
               </h1>
               <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-neutral-600">
-                Have a question, feedback, or a general inquiry about a post on {config.brandName}?
-                Reach out directly using our verified channels below.
+                {config.brandName}-এ প্রকাশিত কোনো পোস্ট নিয়ে আপনার কোনো প্রশ্ন, পরামর্শ বা কপিরাইট সংক্রান্ত বিষয় থাকলে নিচের মাধ্যমগুলোর যেকোনো একটিতে যোগাযোগ করতে পারেন।
               </p>
             </div>
           </div>
@@ -97,10 +98,10 @@ export default function ContactPage() {
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <h2 className="mt-3.5 font-display text-base font-bold text-neutral-950">
-                  Direct Email
+                  সরাসরি ইমেইল
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-neutral-600">
-                  Best for general feedback, media inquiries, or privacy questions.
+                  সাধারণ মতামত, মিডিয়া জিজ্ঞাসা বা গোপনীয়তা সংক্রান্ত প্রশ্নের জন্য ইমেইল করুন।
                 </p>
                 <p className="mt-3 break-all font-mono text-xs font-medium text-neutral-950 sm:text-sm">
                   {config.contactEmail}
@@ -113,7 +114,7 @@ export default function ContactPage() {
                   className={actionButtonClasses({ variant: 'primary', size: 'sm' })}
                 >
                   <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Send Email</span>
+                  <span>ইমেইল পাঠান</span>
                 </a>
               </div>
             </div>
@@ -125,10 +126,10 @@ export default function ContactPage() {
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <h2 className="mt-3.5 font-display text-base font-bold text-neutral-950">
-                  Facebook Page
+                  Facebook পেজ
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-neutral-600">
-                  Follow {config.brandName} or connect with our official social page.
+                  নতুন পোস্ট ও আপডেটের জন্য আমাদের অফিসিয়াল Facebook পেজে যুক্ত থাকুন।
                 </p>
                 <p className="mt-3 break-all font-mono text-xs text-neutral-600">
                   {config.facebookUrl}
@@ -142,7 +143,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
                 >
-                  <span>Visit Facebook Page</span>
+                  <span>Facebook পেজ দেখুন</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
               </div>
@@ -152,15 +153,15 @@ export default function ContactPage() {
           {/* Simple Contact Information Section */}
           <div className="mt-6 border-t border-neutral-200 pt-6">
             <h2 className="font-display text-base font-bold text-neutral-950">
-              Contact Information
+              যোগাযোগের তথ্য
             </h2>
             <dl className="mt-3 grid grid-cols-1 gap-4 text-sm sm:grid-cols-3">
               <div className="min-w-0">
-                <dt className="text-xs font-medium text-neutral-500">Publisher</dt>
+                <dt className="text-xs font-medium text-neutral-500">প্রকাশক</dt>
                 <dd className="mt-1 font-semibold text-neutral-950">{config.brandName}</dd>
               </div>
               <div className="min-w-0">
-                <dt className="text-xs font-medium text-neutral-500">Website</dt>
+                <dt className="text-xs font-medium text-neutral-500">ওয়েবসাইট</dt>
                 <dd className="mt-1">
                   <a
                     href={config.websiteUrl}
@@ -172,7 +173,7 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div className="min-w-0">
-                <dt className="text-xs font-medium text-neutral-500">Public Email</dt>
+                <dt className="text-xs font-medium text-neutral-500">পাবলিক ইমেইল</dt>
                 <dd className="mt-1">
                   <a
                     href={`mailto:${config.contactEmail}`}
@@ -184,16 +185,21 @@ export default function ContactPage() {
               </div>
             </dl>
             <p className="mt-4 border-t border-neutral-100 pt-4 text-xs leading-relaxed text-neutral-600">
-              Please note: {config.brandName} is an owner-curated publication and does not accept
-              user-submitted posts or public comments. For details on how email correspondence and
-              hosting logs are handled, read our{' '}
+              দয়া করে লক্ষ্য করুন: {config.brandName} একটি মালিক-পরিচালিত প্রকাশনা এবং এখানে ভিজিটররা সরাসরি পোস্ট বা মন্তব্য জমা দিতে পারেন না। ইমেইল ও সার্ভার তথ্য কীভাবে প্রক্রিয়াকৃত হয় তা জানতে আমাদের{' '}
               <Link
                 href="/privacy-policy"
                 className="font-medium text-neutral-950 underline underline-offset-4"
               >
-                Privacy Policy
-              </Link>
-              .
+                গোপনীয়তা নীতি
+              </Link>{' '}
+              এবং{' '}
+              <Link
+                href="/terms"
+                className="font-medium text-neutral-950 underline underline-offset-4"
+              >
+                শর্তাবলী
+              </Link>{' '}
+              পড়ুন।
             </p>
           </div>
         </section>

@@ -10,26 +10,28 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Privacy Policy | Funny Chobi',
+    absolute: 'গোপনীয়তা নীতি | Funny Chobi',
   },
   description:
-    'Read the Funny Chobi Privacy Policy covering visitor access, hosting logs, Cloudinary image delivery, owner-only admin sessions, and external links.',
+    'Funny Chobi-এর গোপনীয়তা নীতি পড়ুন — ভিজিটর অ্যাক্সেস, হোস্টিং লগ, Cloudinary ছবি সরবরাহ, অ্যাডমিন সেশন ও বাহ্যিক সোশ্যাল লিঙ্ক সম্পর্কে বিস্তারিত।',
+  keywords: ['গোপনীয়তা নীতি', 'Privacy Policy', 'Funny Chobi'],
   alternates: {
     canonical: '/privacy-policy',
   },
   openGraph: {
     type: 'website',
+    locale: 'bn_BD',
     siteName: 'Funny Chobi',
-    title: 'Privacy Policy | Funny Chobi',
+    title: 'গোপনীয়তা নীতি | Funny Chobi',
     description:
-      'Learn how Funny Chobi handles technical request data, hosting infrastructure, image delivery, and external social sharing links.',
+      'Funny Chobi কীভাবে কারিগরি রিকোয়েস্ট তথ্য, হোস্টিং অবকাঠামো এবং ছবি সরবরাহ পরিচালনা করে তা জানুন।',
     url: '/privacy-policy',
   },
   twitter: {
     card: 'summary',
-    title: 'Privacy Policy | Funny Chobi',
+    title: 'গোপনীয়তা নীতি | Funny Chobi',
     description:
-      'Learn how Funny Chobi handles technical request data, hosting infrastructure, and image delivery.',
+      'Funny Chobi কীভাবে কারিগরি রিকোয়েস্ট তথ্য, হোস্টিং অবকাঠামো এবং ছবি সরবরাহ পরিচালনা করে তা জানুন।',
   },
 };
 
@@ -47,18 +49,18 @@ export default function PrivacyPolicyPage() {
             className={actionButtonClasses({ variant: 'ghost', size: 'sm', className: '-ml-2.5' })}
           >
             <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Back to Home</span>
+            <span>হোমে ফিরে যান</span>
           </Link>
         </div>
 
         <article className="rounded-xl border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-8">
           <header className="border-b border-neutral-200 pb-5">
-            <p className="text-xs font-medium text-neutral-500">Legal &amp; Transparency</p>
+            <p className="text-xs font-medium text-neutral-500">আইনগত ও স্বচ্ছতা তথ্য</p>
             <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
-              Privacy Policy
+              গোপনীয়তা নীতি (Privacy Policy)
             </h1>
             <p className="mt-2 font-mono text-xs text-neutral-600">
-              Last Updated: {config.privacyPolicyLastUpdated}
+              সর্বশেষ হালনাগাদ: {config.privacyPolicyLastUpdated}
             </p>
           </header>
 
@@ -68,14 +70,10 @@ export default function PrivacyPolicyPage() {
                 id="section-introduction"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                Introduction
+                ১. ভূমিকা
               </h2>
               <p>
-                Welcome to {config.brandName} ({config.websiteUrl}). {config.brandName} is an
-                independent, minimalist publishing website featuring curated humor posts and
-                monochrome images. This Privacy Policy explains what technical information may be
-                processed when you visit our website, how external infrastructure providers operate,
-                and how you can contact us with questions.
+                {config.brandName} ({config.websiteUrl})-এ স্বাগতম। {config.brandName} একটি স্বাধীন ও সহজবোধ্য বিনোদনমূলক প্রকাশনা ওয়েবসাইট, যেখানে বাংলা মজার ছবি, মিম ও ছোট হাসির পোস্ট প্রকাশ করা হয়। এই গোপনীয়তা নীতিতে ব্যাখ্যা করা হয়েছে আপনি ওয়েবসাইট ভিজিট করলে কোন কোন কারিগরি তথ্য প্রক্রিয়াকৃত হতে পারে, তৃতীয় পক্ষের অবকাঠামো কীভাবে কাজ করে এবং প্রয়োজনে কীভাবে আমাদের সাথে যোগাযোগ করবেন।
               </p>
             </section>
 
@@ -84,22 +82,16 @@ export default function PrivacyPolicyPage() {
                 id="section-info-collect"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                Information We Collect
+                ২. আমরা কী তথ্য সংগ্রহ করি
               </h2>
               <p>
-                {config.brandName} is built for direct public reading and browsing. Visitors do not
-                need to register, sign in, or create user accounts to view posts, download images,
-                copy text, or share post URLs.
+                {config.brandName} সরাসরি সবার জন্য উন্মুক্ত পাঠ ও ব্রাউজিংয়ের উদ্দেশ্যে নির্মিত। পোস্ট দেখা, ছবি ডাউনলোড করা, লেখা কপি করা বা লিঙ্ক শেয়ার করার জন্য ভিজিটরদের কোনো অ্যাকাউন্ট খোলা বা লগইন করার প্রয়োজন হয় না।
               </p>
               <p>
-                Visitors cannot publish posts, upload media, or submit comments on the website.
-                Because there are no public submission forms, user profiles, or comment threads,
-                we do not ask public visitors to submit personal details such as names, phone
-                numbers, or account passwords.
+                ভিজিটররা এই ওয়েবসাইটে কোনো পোস্ট প্রকাশ করতে বা মন্তব্য জমা দিতে পারেন না। পাবলিক সাবমিশন ফর্ম, ইউজার প্রোফাইল বা কমেন্ট থ্রেড না থাকায় আমরা ভিজিটরদের কাছ থেকে নাম, ফোন নম্বর বা পাসওয়ার্ডের মতো ব্যক্তিগত তথ্য চাই না।
               </p>
               <p>
-                If you choose to reach out to us directly by email, we will receive the email
-                address you send from and the contents of your message so that we can respond.
+                তবে আপনি যদি সরাসরি আমাদের ইমেইলে যোগাযোগ করেন, তাহলে উত্তর দেওয়ার জন্য আপনার প্রেরিত ইমেইল ঠিকানা এবং বার্তার বিষয়বস্তু আমরা গ্রহণ করি।
               </p>
             </section>
 
@@ -108,23 +100,19 @@ export default function PrivacyPolicyPage() {
                 id="section-auto-info"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                Automatically Collected Information
+                ৩. স্বয়ংক্রিয়ভাবে সংগৃহীত কারিগরি তথ্য
               </h2>
               <p>
-                Like most websites on the internet, when your browser requests a page, image, or
-                file download from {config.brandName}, our hosting and network infrastructure
-                providers may automatically receive and temporarily process standard technical
-                request information. This can include:
+                ইন্টারনেটের অধিকাংশ ওয়েবসাইটের মতোই, আপনার ব্রাউজার যখন {config.brandName} থেকে কোনো পেজ, ছবি বা ডাউনলোড রিকোয়েস্ট করে, তখন আমাদের হোস্টিং ও নেটওয়ার্ক সেবাদানকারীরা স্বয়ংক্রিয়ভাবে সাধারণ কারিগরি অনুরোধ তথ্য সাময়িকভাবে প্রক্রিয়াকরণ করতে পারে। এর মধ্যে থাকতে পারে:
               </p>
               <ul className="list-disc space-y-1.5 pl-5 text-neutral-700">
-                <li>Your IP address and approximate network region derived from it</li>
-                <li>Browser type, device operating system, and screen/request headers</li>
-                <li>The requested page URL, referring page, and date/time of the request</li>
-                <li>Server error diagnostics and abuse-prevention request logs</li>
+                <li>আপনার IP ঠিকানা এবং তা থেকে প্রাপ্ত সম্ভাব্য নেটওয়ার্ক অঞ্চল</li>
+                <li>ব্রাউজারের ধরন, ডিভাইসের অপারেটিং সিস্টেম ও সাধারণ রিকোয়েস্ট হেডার</li>
+                <li>অনুরোধকৃত পেজের URL, রেফারিং পেজ ও অনুরোধের তারিখ-সময়</li>
+                <li>সার্ভার ত্রুটি নির্ণয় ও অপব্যবহার রোধ সংক্রান্ত নিরাপত্তা লগ</li>
               </ul>
               <p>
-                We do not run behavioral analytics dashboards or build personal visitor profiles
-                from these technical server logs.
+                আমরা এসব সার্ভার লগ থেকে ভিজিটরদের ব্যক্তিগত প্রোফাইল তৈরি করি না বা আচরণগত ট্র্যাকিং করি না।
               </p>
             </section>
 
@@ -133,18 +121,13 @@ export default function PrivacyPolicyPage() {
                 id="section-cookies"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                Cookies and Similar Technologies
+                ৪. কুকি ও অনুরূপ প্রযুক্তি
               </h2>
               <p>
-                Public visitors are not required to accept advertising or tracking cookies to use{' '}
-                {config.brandName}. We do not use advertising networks, third-party ad tracking
-                pixels, or marketing analytics cookies.
+                সাধারণ ভিজিটরদের {config.brandName} ব্যবহার করার জন্য কোনো বিজ্ঞাপন বা ট্র্যাকিং কুকি গ্রহণ করতে হয় না। আমরা কোনো বিজ্ঞাপন নেটওয়ার্ক, তৃতীয় পক্ষের অ্যাড ট্র্যাকিং পিক্সেল বা মার্কেটিং অ্যানালিটিক্স কুকি ব্যবহার করি না।
               </p>
               <p>
-                Authentication cookies are used strictly for the website owner&apos;s private
-                administrator dashboard to keep an authorized owner signed in. Hosting and security
-                providers may also set strictly necessary technical cookies or tokens when required
-                for network security, DDoS protection, or bot mitigation.
+                অথেনটিকেশন কুকি শুধুমাত্র ওয়েবসাইট মালিকের ব্যক্তিগত অ্যাডমিন ড্যাশবোর্ডে অনুমোদিত লগইন সেশন বজায় রাখার জন্য ব্যবহৃত হয়। এছাড়া নেটওয়ার্ক নিরাপত্তা, DDoS সুরক্ষা ও বট প্রতিরোধের জন্য হোস্টিং ও নিরাপত্তা সেবাদানকারীরা অত্যাবশ্যকীয় কারিগরি কুকি বা টোকেন ব্যবহার করতে পারে।
               </p>
             </section>
 
@@ -153,13 +136,10 @@ export default function PrivacyPolicyPage() {
                 id="section-third-party"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                Third-Party Services
+                ৫. তৃতীয় পক্ষের সেবা
               </h2>
               <p>
-                To serve pages reliably, store published content, and deliver images efficiently,{' '}
-                {config.brandName} relies on trusted infrastructure and media hosting providers.
-                When your browser loads pages or images, requests pass through these services as
-                part of normal web delivery.
+                ওয়েবসাইটটি নির্ভরযোগ্যভাবে পরিচালনা করা, প্রকাশিত কনটেন্ট সংরক্ষণ করা এবং দ্রুত ছবি প্রদর্শনের জন্য {config.brandName} নির্ভরযোগ্য অবকাঠামো ও মিডিয়া হোস্টিং সেবার ওপর নির্ভর করে। পেজ বা ছবি লোড করার সময় স্বাভাবিক ওয়েব ডেলিভারির অংশ হিসেবে অনুরোধগুলো এই সেবাগুলোর মাধ্যমে প্রেরিত হয়।
               </p>
             </section>
 
@@ -168,15 +148,10 @@ export default function PrivacyPolicyPage() {
                 id="section-cloudflare"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                Cloudflare Services
+                ৬. Cloudflare সেবা
               </h2>
               <p>
-                {config.brandName} is hosted and served using Cloudflare Workers and Cloudflare
-                network infrastructure, with published post data stored in Cloudflare D1. Cloudflare
-                processes incoming web traffic to route requests, deliver static assets, protect
-                against malicious traffic, and maintain uptime. In doing so, Cloudflare may log
-                standard connection metadata such as IP addresses, security events, and HTTP
-                request logs in accordance with Cloudflare&apos;s own privacy practices.
+                {config.brandName} Cloudflare Workers ও Cloudflare নেটওয়ার্ক অবকাঠামোর মাধ্যমে হোস্ট ও পরিবেশিত হয় এবং প্রকাশিত পোস্টের তথ্য Cloudflare D1-এ সংরক্ষিত থাকে। রিকোয়েস্ট রাউটিং, ফাইল সরবরাহ, সাইবার সুরক্ষা ও সাইটের স্থিতিশীলতা বজায় রাখতে Cloudflare ওয়েব ট্রাফিক প্রক্রিয়াকরণ করে। এর অংশ হিসেবে Cloudflare তাদের নিজস্ব গোপনীয়তা নীতি অনুযায়ী IP ঠিকানা, নিরাপত্তা ইভেন্ট এবং HTTP রিকোয়েস্ট লগের মতো সাধারণ সংযোগ তথ্য প্রক্রিয়াকরণ করতে পারে।
               </p>
             </section>
 
@@ -185,14 +160,10 @@ export default function PrivacyPolicyPage() {
                 id="section-cloudinary"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                Cloudinary Image Hosting
+                ৭. Cloudinary ছবি হোস্টিং
               </h2>
               <p>
-                When image posts are hosted via Cloudinary, image files are delivered through
-                Cloudinary&apos;s content delivery network. When your browser loads or downloads an
-                image hosted on Cloudinary, Cloudinary receives the standard HTTP request metadata
-                needed to deliver the image file (such as your IP address and user-agent header),
-                subject to Cloudinary&apos;s privacy policy.
+                যখন ছবির পোস্টগুলো Cloudinary-এর মাধ্যমে হোস্ট করা হয়, তখন ছবিগুলো Cloudinary-এর কনটেন্ট ডেলিভারি নেটওয়ার্ক (CDN) থেকে সরবরাহ করা হয়। আপনার ব্রাউজার যখন Cloudinary-তে থাকা কোনো ছবি লোড বা ডাউনলোড করে, তখন ফাইলটি পাঠানোর জন্য প্রয়োজনীয় সাধারণ HTTP তথ্য (যেমন IP ঠিকানা ও user-agent) Cloudinary গ্রহণ করে, যা তাদের নিজস্ব গোপনীয়তা নীতির আওতাধীন।
               </p>
             </section>
 
@@ -201,15 +172,10 @@ export default function PrivacyPolicyPage() {
                 id="section-social-links"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                External Social Media Links
+                ৮. বাহ্যিক সোশ্যাল মিডিয়া লিঙ্ক
               </h2>
               <p>
-                {config.brandName} includes share buttons and external links to third-party social
-                platforms such as Facebook, Instagram, and WhatsApp, as well as links to our
-                official social pages. Clicking those links takes you off {config.brandName} to
-                external platforms that we do not control. Each external platform operates under its
-                own terms and privacy policy, and we encourage you to review their policies before
-                sharing information there.
+                {config.brandName}-এ Facebook, Instagram ও WhatsApp-এর মতো তৃতীয় পক্ষের সোশ্যাল প্ল্যাটফর্মে শেয়ার বাটন ও অফিসিয়াল পেজের লিঙ্ক রয়েছে। এসব লিঙ্কে ক্লিক করলে আপনি {config.brandName} থেকে বের হয়ে সংশ্লিষ্ট বাহ্যিক প্ল্যাটফর্মে চলে যাবেন, যা আমাদের নিয়ন্ত্রণাধীন নয়। প্রতিটি সোশ্যাল প্ল্যাটফর্ম তাদের নিজস্ব শর্তাবলী ও গোপনীয়তা নীতি অনুসারে পরিচালিত হয়।
               </p>
             </section>
 
@@ -218,14 +184,14 @@ export default function PrivacyPolicyPage() {
                 id="section-use-info"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                How We Use Information
+                ৯. তথ্য ব্যবহারের উদ্দেশ্য
               </h2>
-              <p>Technical and communication information processed by the site is used solely to:</p>
+              <p>প্রক্রিয়াকৃত কারিগরি ও যোগাযোগ সংক্রান্ত তথ্য শুধুমাত্র নিচের উদ্দেশ্যে ব্যবহৃত হয়:</p>
               <ul className="list-disc space-y-1.5 pl-5 text-neutral-700">
-                <li>Deliver web pages, text posts, and image downloads reliably</li>
-                <li>Protect the website and owner studio against abuse, spam, or unauthorized access</li>
-                <li>Diagnose technical errors and maintain service stability</li>
-                <li>Reply to direct inquiries sent to our public contact email</li>
+                <li>ওয়েব পেজ, টেক্সট পোস্ট ও ছবি ডাউনলোড নির্ভরযোগ্যভাবে সরবরাহ করা</li>
+                <li>ওয়েবসাইট ও অ্যাডমিন প্যানেলকে স্প্যাম, অপব্যবহার বা অননুমোদিত প্রবেশ থেকে রক্ষা করা</li>
+                <li>কারিগরি ত্রুটি শনাক্ত করা ও সেবার মান স্থিতিশীল রাখা</li>
+                <li>আমাদের পাবলিক ইমেইলে পাঠানো প্রশ্নের উত্তর দেওয়া</li>
               </ul>
             </section>
 
@@ -234,14 +200,10 @@ export default function PrivacyPolicyPage() {
                 id="section-security"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                Data Security
+                ১০. তথ্যের নিরাপত্তা
               </h2>
               <p>
-                We apply reasonable technical safeguards appropriate for an independent content
-                publishing site, including HTTPS encryption in transit, hashed owner credentials,
-                rate-limited login endpoints, and HTTP-only session cookies restricted to owner
-                administration. No method of internet transmission or electronic storage is
-                completely immune from risk, so absolute security cannot be guaranteed.
+                একটি স্বাধীন প্রকাশনা সাইটের উপযোগী হিসেবে আমরা HTTPS এনক্রিপশন, হ্যাশ করা অ্যাডমিন পাসওয়ার্ড, রেট-লিমিটেড লগইন এবং মালিক-নির্ধারিত HTTP-only সেশন কুকির মতো কারিগরি সুরক্ষা ব্যবস্থা ব্যবহার করি। তবে ইন্টারনেটে তথ্য আদান-প্রদান বা ইলেকট্রনিক সংরক্ষণ শতভাগ ঝুঁকিমুক্ত নয়, তাই নিরঙ্কুশ নিরাপত্তার নিশ্চয়তা দেওয়া সম্ভব নয়।
               </p>
             </section>
 
@@ -250,14 +212,10 @@ export default function PrivacyPolicyPage() {
                 id="section-children"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                Children&apos;s Privacy
+                ১১. শিশুদের গোপনীয়তা
               </h2>
               <p>
-                {config.brandName} is a general-audience humor website and is not directed at
-                children under the age of 13. We do not knowingly collect personal information from
-                children through accounts, registration forms, or interactive user submissions. If a
-                parent or guardian believes a child has sent personal information to us via email,
-                please contact us so we can delete that correspondence.
+                {config.brandName} একটি সাধারণ দর্শকদের উপযোগী বিনোদন ওয়েবসাইট এবং এটি ১৩ বছরের কম বয়সী শিশুদের লক্ষ্য করে তৈরি নয়। আমরা অ্যাকাউন্ট বা ফর্মের মাধ্যমে সচেতনভাবে শিশুদের কোনো ব্যক্তিগত তথ্য সংগ্রহ করি না। কোনো অভিভাবক যদি মনে করেন তার সন্তান ইমেইলের মাধ্যমে ব্যক্তিগত তথ্য পাঠিয়েছে, অনুগ্রহ করে আমাদের সাথে যোগাযোগ করলে আমরা তা মুছে ফেলব।
               </p>
             </section>
 
@@ -266,12 +224,10 @@ export default function PrivacyPolicyPage() {
                 id="section-changes"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                Changes to This Privacy Policy
+                ১২. গোপনীয়তা নীতির পরিবর্তন
               </h2>
               <p>
-                We may update this Privacy Policy from time to time to reflect operational,
-                technical, or service updates. Whenever changes are made, the &ldquo;Last
-                Updated&rdquo; date at the top of this page will be revised accordingly.
+                পরিচালনাগত, কারিগরি বা সেবার প্রয়োজনে আমরা সময়ে সময়ে এই গোপনীয়তা নীতি হালনাগাদ করতে পারি। কোনো পরিবর্তন করা হলে এই পেজের উপরের &ldquo;সর্বশেষ হালনাগাদ&rdquo; তারিখ সংশোধন করা হবে।
               </p>
             </section>
 
@@ -280,15 +236,14 @@ export default function PrivacyPolicyPage() {
                 id="section-contact"
                 className="font-display text-xl font-bold tracking-tight text-neutral-950"
               >
-                Contact Information
+                ১৩. যোগাযোগের তথ্য
               </h2>
               <p>
-                If you have any questions about this Privacy Policy or how {config.brandName}{' '}
-                operates, please reach out directly:
+                এই গোপনীয়তা নীতি বা {config.brandName} কীভাবে কাজ করে সে বিষয়ে কোনো প্রশ্ন থাকলে সরাসরি যোগাযোগ করুন:
               </p>
               <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-sm text-neutral-800">
                 <p>
-                  <span className="font-semibold text-neutral-950">Email: </span>
+                  <span className="font-semibold text-neutral-950">ইমেইল: </span>
                   <a
                     href={`mailto:${config.contactEmail}`}
                     className="font-mono underline underline-offset-4 hover:text-neutral-950"
@@ -297,7 +252,7 @@ export default function PrivacyPolicyPage() {
                   </a>
                 </p>
                 <p className="mt-2">
-                  <span className="font-semibold text-neutral-950">Contact Page: </span>
+                  <span className="font-semibold text-neutral-950">যোগাযোগ পেজ: </span>
                   <Link
                     href="/contact"
                     className="underline underline-offset-4 hover:text-neutral-950"

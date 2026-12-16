@@ -18,56 +18,56 @@ export default function SiteFooter() {
               {config.brandName}
             </Link>
             <p className="text-xs leading-relaxed text-neutral-600">
-              Independent minimalist humor page featuring curated monochrome image posts and dry two-liners.
+              বাংলাদেশের দৈনন্দিন জীবনের মজার ছবি, বাংলা মিম এবং হাসির পোস্টের পরিচ্ছন্ন প্রকাশনা — হাসুন, শেয়ার করুন!
             </p>
           </div>
 
           {/* Responsive Navigation & Social Links */}
           <nav
-            aria-label="Footer Links"
+            aria-label="ফুটার লিঙ্কসমূহ"
             className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs font-medium text-neutral-600"
           >
             <Link
               href="/"
               className="whitespace-nowrap transition-colors hover:text-neutral-950 hover:underline"
             >
-              Home
+              হোম
             </Link>
             <Link
               href="/photos"
               className="whitespace-nowrap transition-colors hover:text-neutral-950 hover:underline"
             >
-              Photos
+              ছবি
             </Link>
             <Link
               href="/text-posts"
               className="whitespace-nowrap transition-colors hover:text-neutral-950 hover:underline"
             >
-              Text Posts
+              হাসির পোস্ট
             </Link>
             <Link
               href="/about"
               className="whitespace-nowrap transition-colors hover:text-neutral-950 hover:underline"
             >
-              About
+              পরিচিতি
             </Link>
             <Link
               href="/privacy-policy"
               className="whitespace-nowrap transition-colors hover:text-neutral-950 hover:underline"
             >
-              Privacy Policy
+              গোপনীয়তা নীতি
             </Link>
             <Link
               href="/terms"
               className="whitespace-nowrap transition-colors hover:text-neutral-950 hover:underline"
             >
-              Terms &amp; Conditions
+              শর্তাবলী
             </Link>
             <Link
               href="/contact"
               className="whitespace-nowrap transition-colors hover:text-neutral-950 hover:underline"
             >
-              Contact Us
+              যোগাযোগ
             </Link>
             <a
               href={config.facebookUrl}
@@ -81,7 +81,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-6 flex flex-col gap-2 border-t border-neutral-100 pt-5 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {config.brandName}. All rights reserved.</p>
+          <p>© {year} {config.brandName}। সর্বস্বত্ব সংরক্ষিত।</p>
           <a
             href={`mailto:${config.contactEmail}`}
             className="w-fit font-mono text-[11px] text-neutral-600 transition-colors hover:text-neutral-950 hover:underline"

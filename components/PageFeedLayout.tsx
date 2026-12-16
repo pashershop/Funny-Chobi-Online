@@ -51,27 +51,27 @@ export default function PageFeedLayout({
           <aside className="min-w-0 space-y-5 lg:sticky lg:top-20">
             <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               <h2 className="font-display text-base font-bold text-neutral-950">
-                Intro
+                পরিচিতি
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                An independent monochrome humor page. Every frame and one-liner is curated by hand — built to browse cleanly, save in full resolution, and send to friends.
+                বাংলাদেশের মানুষের দৈনন্দিন জীবনের মজার ঘটনা, বাংলা মিম ও ছোট হাসির পোস্ট নিয়ে সাজানো Funny Chobi। হাসুন, শেয়ার করুন! — সহজে পড়ুন, ছবি সেভ করুন এবং বন্ধুদের সাথে শেয়ার করুন।
               </p>
 
               <dl className="mt-4 space-y-2 border-t border-neutral-100 pt-4 text-xs text-neutral-600">
                 <div className="flex items-center justify-between">
-                  <dt>Total published</dt>
+                  <dt>মোট প্রকাশিত পোস্ট</dt>
                   <dd className="font-mono font-medium tabular-nums text-neutral-950">
                     {counts.total}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt>Photo posts</dt>
+                  <dt>ছবির পোস্ট</dt>
                   <dd className="font-mono font-medium tabular-nums text-neutral-950">
                     {counts.image}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt>Text posts</dt>
+                  <dt>টেক্সট পোস্ট</dt>
                   <dd className="font-mono font-medium tabular-nums text-neutral-950">
                     {counts.text}
                   </dd>
@@ -83,13 +83,13 @@ export default function PageFeedLayout({
               <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-display text-base font-bold text-neutral-950">
-                    Photos
+                    সাম্প্রতিক ছবি
                   </h2>
                   <Link
                     href="/photos"
                     className="whitespace-nowrap text-xs font-semibold text-neutral-600 hover:text-neutral-950 hover:underline"
                   >
-                    See all
+                    সব দেখুন
                   </Link>
                 </div>
 
@@ -103,7 +103,7 @@ export default function PageFeedLayout({
                       {photo.image_url && (
                         <Image
                           src={getOptimizedImageUrl(photo.image_url, 400)}
-                          alt={photo.content.slice(0, 80) || 'Funny Chobi photo'}
+                          alt={photo.content.slice(0, 80) || 'Funny Chobi মজার ছবি'}
                           fill
                           sizes="140px"
                           className="object-cover transition-transform duration-200 hover:scale-105"
@@ -119,7 +119,7 @@ export default function PageFeedLayout({
 
           {/* Right Column: Photo Gallery Grid or Chronological Feed */}
           <section
-            aria-label={isPhotosGallery ? 'Photo Gallery' : 'Published Posts'}
+            aria-label={isPhotosGallery ? 'ছবির গ্যালারি' : 'প্রকাশিত পোস্টসমূহ'}
             className="min-w-0"
           >
             {isPhotosGallery ? (
@@ -131,7 +131,7 @@ export default function PageFeedLayout({
             ) : posts.length === 0 ? (
               <div className="rounded-xl border border-neutral-200 bg-white px-6 py-12 text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                 <p className="font-display text-lg font-bold text-neutral-950">
-                  Nothing here yet
+                  এখনো কোনো পোস্ট নেই
                 </p>
                 <p className="mt-1.5 text-sm text-neutral-600">{emptyMessage}</p>
               </div>

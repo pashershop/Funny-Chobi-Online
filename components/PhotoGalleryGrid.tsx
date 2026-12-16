@@ -37,7 +37,7 @@ export default function PhotoGalleryGrid({
   if (posts.length === 0) {
     return (
       <div className="rounded-xl border border-neutral-200 bg-white px-6 py-12 text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-        <p className="font-display text-lg font-bold text-neutral-950">No photos yet</p>
+        <p className="font-display text-lg font-bold text-neutral-950">এখনো কোনো ছবি নেই</p>
         <p className="mt-1.5 text-sm text-neutral-600">{emptyMessage}</p>
       </div>
     );
@@ -59,14 +59,14 @@ export default function PhotoGalleryGrid({
               <button
                 type="button"
                 onClick={() => setSelectedPost(post)}
-                aria-label={`Preview photo: ${post.content.slice(0, 60) || post.slug}`}
+                aria-label={`ছবির প্রিভিউ: ${post.content.slice(0, 60) || post.slug}`}
                 className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-neutral-950"
               >
                 <div className="relative aspect-square w-full overflow-hidden bg-neutral-100">
                   {thumbSrc && !isFailed ? (
                     <Image
                       src={thumbSrc}
-                      alt={post.content.slice(0, 100) || 'Funny Chobi photo'}
+                      alt={post.content.slice(0, 100) || 'Funny Chobi মজার ছবি'}
                       fill
                       priority={index < 3}
                       sizes="(max-width: 640px) 50vw, 240px"
@@ -79,7 +79,7 @@ export default function PhotoGalleryGrid({
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-neutral-400">
                       <ImageOff className="h-5 w-5" aria-hidden="true" />
-                      <span className="text-[11px]">Unavailable</span>
+                      <span className="text-[11px]">পাওয়া যায়নি</span>
                     </div>
                   )}
                 </div>
@@ -88,7 +88,7 @@ export default function PhotoGalleryGrid({
               <div className="flex min-w-0 items-center justify-between gap-2 border-t border-neutral-100 px-3 py-2.5">
                 <div className="min-w-0">
                   <p className="truncate text-xs font-medium text-neutral-900">
-                    {post.content.trim() || 'Photo post'}
+                    {post.content.trim() || 'ছবির পোস্ট'}
                   </p>
                   <time
                     dateTime={post.published_at || post.created_at}
@@ -100,7 +100,7 @@ export default function PhotoGalleryGrid({
 
                 <Link
                   href={`/post/${post.slug}`}
-                  aria-label={`Open ${post.slug}`}
+                  aria-label={`পোস্ট খুলুন: ${post.slug}`}
                   className={actionButtonClasses({ variant: 'ghost', size: 'xs', className: 'px-2' })}
                 >
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -116,7 +116,7 @@ export default function PhotoGalleryGrid({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Photo Preview"
+          aria-label="ছবির প্রিভিউ"
           onClick={() => setSelectedPost(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/75 p-4 backdrop-blur-xs"
         >
@@ -140,13 +140,13 @@ export default function PhotoGalleryGrid({
                   href={`/post/${selectedPost.slug}`}
                   className={actionButtonClasses({ variant: 'secondary', size: 'xs' })}
                 >
-                  <span>Open Post</span>
+                  <span>পোস্ট খুলুন</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setSelectedPost(null)}
-                  aria-label="Close preview"
+                  aria-label="প্রিভিউ বন্ধ করুন"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -158,7 +158,7 @@ export default function PhotoGalleryGrid({
               <div className="bg-neutral-50">
                 <Image
                   src={getOptimizedImageUrl(selectedPost.image_url, 1400)}
-                  alt={selectedPost.content.slice(0, 120) || 'Funny Chobi photo'}
+                  alt={selectedPost.content.slice(0, 120) || 'Funny Chobi মজার ছবি'}
                   width={1400}
                   height={1050}
                   sizes="(max-width: 768px) 100vw, 672px"

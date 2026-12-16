@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-bricolage), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-bengali), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-mono), var(--font-bengali), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {

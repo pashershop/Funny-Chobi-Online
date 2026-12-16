@@ -25,13 +25,13 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 
   if (!post) {
     return {
-      title: 'Post Not Found',
-      description: 'This Funny Chobi post could not be found.',
+      title: 'পোস্ট খুঁজে পাওয়া যায়নি',
+      description: 'Funny Chobi-এর এই পোস্টটি পাওয়া যায়নি।',
     };
   }
 
   const rawHeadline =
-    post.title || truncateText(post.content, 54) || 'Funny Chobi Post';
+    post.title || truncateText(post.content, 54) || 'Funny Chobi পোস্ট';
   const title = rawHeadline;
   const description = truncateText(post.content, 155);
   const canonicalUrl = `${siteUrl}/post/${post.slug}`;
@@ -48,6 +48,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     },
     openGraph: {
       type: 'article',
+      locale: 'bn_BD',
       siteName: 'Funny Chobi',
       title: `${title} — Funny Chobi`,
       description,
@@ -92,6 +93,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
     headline: post.title || truncateText(post.content, 90),
     datePublished: post.published_at || post.created_at,
     dateModified: post.updated_at,
+    inLanguage: 'bn-BD',
     url: canonicalUrl,
     author: {
       '@type': 'Organization',
@@ -120,7 +122,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
             className={actionButtonClasses({ variant: 'ghost', size: 'sm', className: '-ml-2.5' })}
           >
             <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Back to Funny Chobi</span>
+            <span>Funny Chobi-তে ফিরে যান</span>
           </Link>
         </div>
 
@@ -146,7 +148,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
                     {dateLabel}
                   </time>
                   <span aria-hidden="true">·</span>
-                  <span>{post.post_type === 'image' ? 'Photo Post' : 'Text Post'}</span>
+                  <span>{post.post_type === 'image' ? 'ছবির পোস্ট' : 'টেক্সট পোস্ট'}</span>
                 </div>
               </div>
             </div>
@@ -171,7 +173,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
                 <div className="border-y border-neutral-100 bg-neutral-50">
                   <Image
                     src={getOptimizedImageUrl(post.image_url, 1400)}
-                    alt={post.content.slice(0, 120) || 'Funny Chobi photo post'}
+                    alt={post.content.slice(0, 120) || 'Funny Chobi মজার ছবির পোস্ট'}
                     width={1400}
                     height={1050}
                     priority
@@ -197,11 +199,11 @@ export default async function PostDetailPage({ params }: PostPageProps) {
 
           {/* Share & Utility Section */}
           <section
-            aria-label="Share and Save Controls"
+            aria-label="সেভ এবং শেয়ার অপশন"
             className="border-t border-neutral-200 bg-neutral-50/70 px-4 py-4 sm:px-6 sm:py-5"
           >
             <h2 className="mb-3 font-display text-sm font-bold text-neutral-950">
-              Save &amp; Share
+              সেভ ও শেয়ার করুন
             </h2>
             <PostShareControls post={post} siteUrl={siteUrl} variant="detail" />
           </section>

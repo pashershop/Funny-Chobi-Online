@@ -7,11 +7,28 @@ import { getSiteConfig } from '@/lib/site-config';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Funny Chobi — Minimalist Humor & Photo Publishing',
+  title: 'Funny Chobi — হাসুন, শেয়ার করুন! | বাংলা মজার ছবি ও হাসির পোস্ট',
   description:
-    'Browse the latest funny monochrome image posts and dry two-liners on Funny Chobi. Download images, copy text, and share directly.',
+    'বাংলাদেশের দৈনন্দিন জীবনের মজার ছবি, বাংলা মিম এবং ছোট হাসির পোস্ট দেখুন Funny Chobi-তে। ছবি ডাউনলোড করুন, লেখা কপি করুন ও সরাসরি শেয়ার করুন।',
+  keywords: [
+    'Funny Chobi',
+    'বাংলা মজার ছবি',
+    'বাংলা মিম',
+    'হাসির পোস্ট',
+    'বাংলা জোকস',
+    'বাংলাদেশ',
+  ],
   alternates: {
     canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'bn_BD',
+    siteName: 'Funny Chobi',
+    title: 'Funny Chobi — হাসুন, শেয়ার করুন!',
+    description:
+      'বাংলাদেশের দৈনন্দিন জীবনের মজার ছবি, বাংলা মিম ও ছোট হাসির পোস্টের আধুনিক সংগ্রহশালা।',
+    url: '/',
   },
 };
 
@@ -33,8 +50,9 @@ export default async function HomePage() {
     '@type': 'WebSite',
     name: 'Funny Chobi',
     url: siteUrl,
+    inLanguage: 'bn-BD',
     description:
-      'Independent black-and-white humor publishing platform for curated funny image and text posts.',
+      'বাংলাদেশের দৈনন্দিন জীবনের মজার ছবি, বাংলা মিম এবং হাসির পোস্টের পরিচ্ছন্ন প্রকাশনা — হাসুন, শেয়ার করুন!',
   };
 
   return (
@@ -52,7 +70,7 @@ export default async function HomePage() {
         logoUrl={logoUrl}
         coverUrl={coverUrl}
         instagramUrl={siteConfig.instagramUrl}
-        emptyMessage="No published posts are live right now. Check back soon."
+        emptyMessage="এই মুহূর্তে কোনো প্রকাশিত পোস্ট নেই। খুব শীঘ্রই নতুন মজার পোস্ট আসছে!"
       />
     </>
   );

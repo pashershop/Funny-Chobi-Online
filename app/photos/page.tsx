@@ -7,11 +7,21 @@ import { getSiteConfig } from '@/lib/site-config';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Photos',
+  title: 'মজার ছবি',
   description:
-    'Browse and download curated monochrome funny photo posts published on Funny Chobi.',
+    'Funny Chobi-তে প্রকাশিত বাছাইকৃত বাংলা মজার ছবি ও মিম দেখুন, ডাউনলোড করুন এবং বন্ধুদের সাথে শেয়ার করুন।',
+  keywords: ['Funny Chobi ছবি', 'বাংলা মজার ছবি', 'বাংলা মিম', 'ফানি ছবি'],
   alternates: {
     canonical: '/photos',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'bn_BD',
+    siteName: 'Funny Chobi',
+    title: 'মজার ছবি — Funny Chobi',
+    description:
+      'বাছাইকৃত বাংলা মজার ছবি ও মিম একসাথে দেখুন এবং সহজেই সেভ ও শেয়ার করুন।',
+    url: '/photos',
   },
 };
 
@@ -37,7 +47,7 @@ export default async function PhotosPage() {
       logoUrl={logoUrl}
       coverUrl={coverUrl}
       instagramUrl={siteConfig.instagramUrl}
-      emptyMessage="No photo posts have been published yet."
+      emptyMessage="এখনো কোনো ছবির পোস্ট প্রকাশিত হয়নি।"
     />
   );
 }

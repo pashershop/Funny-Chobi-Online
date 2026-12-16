@@ -93,18 +93,18 @@ export default function PostShareControls({
       anchor.click();
       anchor.remove();
       setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
-    } catch {
-      try {
-        const fallbackAnchor = document.createElement('a');
-        fallbackAnchor.href = downloadEndpoint;
-        fallbackAnchor.download = `funny-chobi-${post.slug}.jpg`;
-        document.body.appendChild(fallbackAnchor);
-        fallbackAnchor.click();
-        fallbackAnchor.remove();
       } catch {
-        setDownloadError('Could not download image.');
-      }
-    } finally {
+        try {
+          const fallbackAnchor = document.createElement('a');
+          fallbackAnchor.href = downloadEndpoint;
+          fallbackAnchor.download = `funny-chobi-${post.slug}.jpg`;
+          document.body.appendChild(fallbackAnchor);
+          fallbackAnchor.click();
+          fallbackAnchor.remove();
+        } catch {
+          setDownloadError('ছবি ডাউনলোড করা যায়নি।');
+        }
+      } finally {
       setDownloading(false);
     }
   };
@@ -137,7 +137,7 @@ export default function PostShareControls({
               className={actionButtonClasses({ variant: 'primary', size: 'sm' })}
             >
               <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{downloading ? 'Saving…' : 'Download'}</span>
+              <span>{downloading ? 'সেভ হচ্ছে…' : 'ডাউনলোড'}</span>
             </button>
           )}
 
@@ -153,12 +153,12 @@ export default function PostShareControls({
               {copiedText ? (
                 <>
                   <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Copied</span>
+                  <span>কপি হয়েছে</span>
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{post.post_type === 'image' ? 'Copy Caption' : 'Copy Text'}</span>
+                  <span>{post.post_type === 'image' ? 'ক্যাপশন কপি' : 'লেখা কপি'}</span>
                 </>
               )}
             </button>
@@ -172,12 +172,12 @@ export default function PostShareControls({
             {copiedLink ? (
               <>
                 <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Link Copied</span>
+                <span>লিঙ্ক কপি হয়েছে</span>
               </>
             ) : (
               <>
                 <Link2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Copy Link</span>
+                <span>লিঙ্ক কপি</span>
               </>
             )}
           </button>
@@ -188,7 +188,7 @@ export default function PostShareControls({
             className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
           >
             <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Share</span>
+            <span>শেয়ার</span>
           </button>
 
           <a
@@ -232,7 +232,7 @@ export default function PostShareControls({
             className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
           >
             <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{downloading ? 'Saving…' : 'Download'}</span>
+            <span>{downloading ? 'সেভ হচ্ছে…' : 'ডাউনলোড'}</span>
           </button>
         ) : (
           <button
@@ -243,12 +243,12 @@ export default function PostShareControls({
             {copiedText ? (
               <>
                 <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Copied</span>
+                <span>কপি হয়েছে</span>
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Copy Text</span>
+                <span>লেখা কপি</span>
               </>
             )}
           </button>
@@ -262,12 +262,12 @@ export default function PostShareControls({
           {copiedLink ? (
             <>
               <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Copied</span>
+              <span>কপি হয়েছে</span>
             </>
           ) : (
             <>
               <Link2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Copy Link</span>
+              <span>লিঙ্ক কপি</span>
             </>
           )}
         </button>
@@ -279,13 +279,13 @@ export default function PostShareControls({
           className={actionButtonClasses({ variant: 'secondary', size: 'sm' })}
         >
           <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>Share</span>
+          <span>শেয়ার</span>
         </button>
       </div>
 
       {shareOpen && (
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-neutral-100 bg-neutral-50/80 px-4 py-2.5 text-xs sm:px-5">
-          <span className="font-medium text-neutral-600">Share this post:</span>
+          <span className="font-medium text-neutral-600">পোস্টটি শেয়ার করুন:</span>
           <div className="flex flex-wrap items-center gap-1.5">
             <a
               href={whatsappUrl}
@@ -308,7 +308,7 @@ export default function PostShareControls({
               onClick={handleCopyLink}
               className={actionButtonClasses({ variant: 'secondary', size: 'xs' })}
             >
-              {copiedLink ? 'Copied' : 'Copy URL'}
+              {copiedLink ? 'কপি হয়েছে' : 'লিঙ্ক কপি'}
             </button>
           </div>
         </div>

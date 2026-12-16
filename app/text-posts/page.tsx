@@ -7,11 +7,21 @@ import { getSiteConfig } from '@/lib/site-config';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Text Posts',
+  title: 'হাসির পোস্ট',
   description:
-    'Read and copy short humorous observations and dry two-liners from Funny Chobi.',
+    'দৈনন্দিন জীবনের মজার পর্যবেক্ষণ, বাংলা জোকস এবং ছোট হাসির পোস্ট পড়ুন ও কপি করুন Funny Chobi-তে।',
+  keywords: ['বাংলা জোকস', 'হাসির পোস্ট', 'ছোট জোকস', 'Funny Chobi টেক্সট পোস্ট'],
   alternates: {
     canonical: '/text-posts',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'bn_BD',
+    siteName: 'Funny Chobi',
+    title: 'হাসির পোস্ট — Funny Chobi',
+    description:
+      'বাংলা জোকস, মজার ক্যাপশন এবং ছোট ওয়ান-লাইনারের পরিচ্ছন্ন সংগ্রহ।',
+    url: '/text-posts',
   },
 };
 
@@ -38,7 +48,7 @@ export default async function TextPostsPage() {
       logoUrl={logoUrl}
       coverUrl={coverUrl}
       instagramUrl={siteConfig.instagramUrl}
-      emptyMessage="No text posts have been published yet."
+      emptyMessage="এখনো কোনো টেক্সট পোস্ট প্রকাশিত হয়নি।"
     />
   );
 }

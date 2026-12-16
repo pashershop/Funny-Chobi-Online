@@ -24,10 +24,10 @@ interface PageProfileHeaderProps {
 }
 
 const TABS: Array<{ id: PageTab; label: string; href: string }> = [
-  { id: 'posts', label: 'Posts', href: '/' },
-  { id: 'photos', label: 'Photos', href: '/photos' },
-  { id: 'text', label: 'Text Posts', href: '/text-posts' },
-  { id: 'about', label: 'About', href: '/about' },
+  { id: 'posts', label: 'পোস্ট', href: '/' },
+  { id: 'photos', label: 'ছবি', href: '/photos' },
+  { id: 'text', label: 'টেক্সট পোস্ট', href: '/text-posts' },
+  { id: 'about', label: 'পরিচিতি', href: '/about' },
 ];
 
 const emptySubscribe = () => () => {};
@@ -62,8 +62,8 @@ export default function PageProfileHeader({
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: 'Funny Chobi',
-          text: 'Daily monochrome humor, absurd street frames, and dry two-liners.',
+          title: 'Funny Chobi — হাসুন, শেয়ার করুন!',
+          text: 'মজার বাংলা ছবি, মিম ও ছোট হাসির পোস্ট দেখুন Funny Chobi-তে।',
           url: shareUrl,
         });
         return;
@@ -87,7 +87,7 @@ export default function PageProfileHeader({
           <div className="relative aspect-[16/7] w-full max-h-[300px] overflow-hidden border-b border-neutral-200 bg-neutral-100 sm:aspect-[16/5] sm:rounded-b-xl sm:border-x">
             <Image
               src={coverSrc}
-              alt="Funny Chobi Cover"
+              alt="Funny Chobi কভার ছবি"
               fill
               priority
               fetchPriority="high"
@@ -108,7 +108,7 @@ export default function PageProfileHeader({
                   <div className="relative -mt-10 h-20 w-20 shrink-0 overflow-hidden rounded-full border-[3px] border-white bg-white ring-1 ring-neutral-200 shadow-xs sm:-mt-14 sm:h-28 sm:w-28">
                     <Image
                       src={profileSrc}
-                      alt="Funny Chobi Profile"
+                      alt="Funny Chobi প্রোফাইল ছবি"
                       fill
                       priority
                       fetchPriority="high"
@@ -126,7 +126,7 @@ export default function PageProfileHeader({
                       Funny Chobi
                     </h1>
                     <p className="mt-0.5 text-xs font-medium text-neutral-500">
-                      Online • Bangladesh
+                      অনলাইন • বাংলাদেশ
                     </p>
                   </div>
                 </div>
@@ -136,11 +136,11 @@ export default function PageProfileHeader({
                 </p>
 
                 <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-neutral-500">
-                  <span>Humor &amp; Visual Wit</span>
+                  <span>হাসুন, শেয়ার করুন!</span>
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums">{totalPosts} published posts</span>
+                  <span className="font-mono tabular-nums">{totalPosts}টি প্রকাশিত পোস্ট</span>
                   <span aria-hidden="true">·</span>
-                  <span>Photos &amp; Text</span>
+                  <span>ছবি ও টেক্সট</span>
                 </div>
               </div>
 
@@ -158,12 +158,12 @@ export default function PageProfileHeader({
                   {copied ? (
                     <>
                       <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>Copied</span>
+                      <span>কপি হয়েছে</span>
                     </>
                   ) : (
                     <>
                       <Link2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>Copy Link</span>
+                      <span>লিঙ্ক কপি</span>
                     </>
                   )}
                 </button>
@@ -198,7 +198,7 @@ export default function PageProfileHeader({
                   <button
                     type="button"
                     onClick={handleNativeShare}
-                    aria-label="Share Funny Chobi Page"
+                    aria-label="Funny Chobi পেজ শেয়ার করুন"
                     className={actionButtonClasses({
                       variant: 'primary',
                       size: 'sm',
@@ -206,7 +206,7 @@ export default function PageProfileHeader({
                     })}
                   >
                     <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>Share</span>
+                    <span>শেয়ার</span>
                   </button>
                 </div>
               </div>
@@ -216,7 +216,7 @@ export default function PageProfileHeader({
 
         {/* Facebook Page Style Navigation Tabs */}
         <nav
-          aria-label="Page Sections"
+          aria-label="পেজের বিভাগসমূহ"
           className="flex min-w-0 items-center gap-1 overflow-x-auto border-t border-neutral-200 px-3 sm:px-2"
         >
           {TABS.map((tab) => {

@@ -16,10 +16,10 @@ interface SiteHeaderProps {
 }
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Home' },
-  { href: '/photos', label: 'Photos' },
-  { href: '/text-posts', label: 'Text Posts' },
-  { href: '/about', label: 'About' },
+  { href: '/', label: 'হোম' },
+  { href: '/photos', label: 'ছবি' },
+  { href: '/text-posts', label: 'হাসির পোস্ট' },
+  { href: '/about', label: 'পরিচিতি' },
 ];
 
 export default function SiteHeader({
@@ -77,8 +77,8 @@ export default function SiteHeader({
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: 'Funny Chobi',
-          text: 'Check out Funny Chobi — curated funny images and dry two-liners.',
+          title: 'Funny Chobi — হাসুন, শেয়ার করুন!',
+          text: 'মজার বাংলা ছবি, মিম ও ছোট হাসির পোস্ট দেখুন Funny Chobi-তে।',
           url,
         });
         return;
@@ -118,7 +118,7 @@ export default function SiteHeader({
           <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-white">
             <Image
               src={profileSrc}
-              alt="Funny Chobi Logo"
+              alt="Funny Chobi লোগো"
               fill
               priority
               placeholder={getImagePlaceholder(profileSrc)}
@@ -134,7 +134,7 @@ export default function SiteHeader({
 
         {/* Zone 2: Balanced single-line desktop navigation */}
         <nav
-          aria-label="Primary Navigation"
+          aria-label="মূল মেনু"
           className="hidden min-w-0 items-center gap-6 md:flex"
         >
           {NAV_ITEMS.map((item) => {
@@ -173,12 +173,12 @@ export default function SiteHeader({
             {copiedPage ? (
               <>
                 <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Copied</span>
+                <span>কপি হয়েছে</span>
               </>
             ) : (
               <>
                 <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Share</span>
+                <span>শেয়ার</span>
               </>
             )}
           </button>
@@ -187,7 +187,7 @@ export default function SiteHeader({
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileMenuOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন'}
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-950 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 md:hidden"
           >
             {mobileMenuOpen ? (
@@ -209,7 +209,7 @@ export default function SiteHeader({
             transition={{ duration: 0.14 }}
             className="border-t border-neutral-200 bg-white px-4 py-3 md:hidden"
           >
-            <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
+            <nav aria-label="মোবাইল মেনু" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
                 const isActive =
                   item.href === '/'
@@ -248,12 +248,12 @@ export default function SiteHeader({
                   {copiedPage ? (
                     <>
                       <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>Link Copied</span>
+                      <span>লিঙ্ক কপি হয়েছে</span>
                     </>
                   ) : (
                     <>
                       <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>Share Page</span>
+                      <span>পেজ শেয়ার করুন</span>
                     </>
                   )}
                 </button>
